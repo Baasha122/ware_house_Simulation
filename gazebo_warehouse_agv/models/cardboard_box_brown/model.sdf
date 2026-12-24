@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="cardboard_box_brown">
+    <static>true</static>
+    <link name="box_link">
+      <collision name="col"><pose>0 0 0.21 0 0 0</pose><geometry><box><size>0.48 0.40 0.42</size></box></geometry></collision>
+      <visual name="body"><pose>0 0 0.21 0 0 0</pose><geometry><box><size>0.48 0.40 0.42</size></box></geometry>
+        <material><ambient>0.56 0.42 0.26 1</ambient><diffuse>0.70 0.53 0.34 1</diffuse><specular>0.06 0.06 0.06 1</specular></material></visual>
+      <!-- Center Packing Tape Strip -->
+      <visual name="tape_top"><pose>0 0 0.421 0 0 0</pose><geometry><box><size>0.482 0.055 0.004</size></box></geometry>
+        <material><ambient>0.48 0.35 0.20 1</ambient><diffuse>0.60 0.44 0.26 1</diffuse></material></visual>
+      <visual name="tape_l"><pose>-0.241 0 0.36 0 0 0</pose><geometry><box><size>0.004 0.055 0.12</size></box></geometry>
+        <material><ambient>0.48 0.35 0.20 1</ambient><diffuse>0.60 0.44 0.26 1</diffuse></material></visual>
+      <visual name="tape_r"><pose> 0.241 0 0.36 0 0 0</pose><geometry><box><size>0.004 0.055 0.12</size></box></geometry>
+        <material><ambient>0.48 0.35 0.20 1</ambient><diffuse>0.60 0.44 0.26 1</diffuse></material></visual>
+      <!-- White Shipping Label + Dark Handling Symbol Patch -->
+      <visual name="label_f"><pose>0.12 -0.202 0.29 0 0 0</pose><geometry><box><size>0.12 0.003 0.085</size></box></geometry>
+        <material><ambient>0.90 0.90 0.88 1</ambient><diffuse>0.96 0.96 0.94 1</diffuse></material></visual>
+      <visual name="icon_f"><pose>-0.14 -0.202 0.11 0 0 0</pose><geometry><box><size>0.09 0.003 0.065</size></box></geometry>
+        <material><ambient>0.16 0.13 0.10 1</ambient><diffuse>0.22 0.18 0.14 1</diffuse></material></visual>
+      <visual name="label_b"><pose>-0.12 0.202 0.29 0 0 0</pose><geometry><box><size>0.12 0.003 0.085</size></box></geometry>
+        <material><ambient>0.90 0.90 0.88 1</ambient><diffuse>0.96 0.96 0.94 1</diffuse></material></visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="storage_rack">
+    <static>true</static>
+    <link name="rack_frame">
+      <!-- Floor base collision + upright column collisions -->
+      <collision name="col_post_fl"><pose>-1.36 -0.51 2.40 0 0 0</pose><geometry><box><size>0.09 0.09 4.80</size></box></geometry></collision>
+      <collision name="col_post_fr"><pose> 1.36 -0.51 2.40 0 0 0</pose><geometry><box><size>0.09 0.09 4.80</size></box></geometry></collision>
+      <collision name="col_post_bl"><pose>-1.36  0.51 2.40 0 0 0</pose><geometry><box><size>0.09 0.09 4.80</size></box></geometry></collision>
+      <collision name="col_post_br"><pose> 1.36  0.51 2.40 0 0 0</pose><geometry><box><size>0.09 0.09 4.80</size></box></geometry></collision>
+      <!-- Shelf deck collisions (levels 1, 2, 3 tops at z=1.35, 2.70, 4.05 m) -->
+      <collision name="col_deck_1"><pose>0 0 1.31 0 0 0</pose><geometry><box><size>2.72 1.06 0.08</size></box></geometry></collision>
+      <collision name="col_deck_2"><pose>0 0 2.66 0 0 0</pose><geometry><box><size>2.72 1.06 0.08</size></box></geometry></collision>
+      <collision name="col_deck_3"><pose>0 0 4.01 0 0 0</pose><geometry><box><size>2.72 1.06 0.08</size></box></geometry></collision>
+
+      <!-- 4 Yellow Steel Footplates / Column Protectors -->
+      <visual name="foot_fl"><pose>-1.36 -0.51 0.015 0 0 0</pose><geometry><box><size>0.16 0.16 0.03</size></box></geometry>
+        <material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.96 0.76 0.06 1</diffuse></material></visual>
+      <visual name="foot_fr"><pose> 1.36 -0.51 0.015 0 0 0</pose><geometry><box><size>0.16 0.16 0.03</size></box></geometry>
+        <material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.96 0.76 0.06 1</diffuse></material></visual>
+      <visual name="foot_bl"><pose>-1.36  0.51 0.015 0 0 0</pose><geometry><box><size>0.16 0.16 0.03</size></box></geometry>
+        <material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.96 0.76 0.06 1</diffuse></material></visual>
+      <visual name="foot_br"><pose> 1.36  0.51 0.015 0 0 0</pose><geometry><box><size>0.16 0.16 0.03</size></box></geometry>
+        <material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.96 0.76 0.06 1</diffuse></material></visual>
+      <!-- Corner Impact Guards (yellow base sleeves) -->
+      <visual name="guard_fl"><pose>-1.36 -0.51 0.18 0 0 0</pose><geometry><box><size>0.12 0.12 0.30</size></box></geometry>
+        <material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.96 0.76 0.06 1</diffuse></material></visual>
+      <visual name="guard_fr"><pose> 1.36 -0.51 0.18 0 0 0</pose><geometry><box><size>0.12 0.12 0.30</size></box></geometry>
+        <material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.96 0.76 0.06 1</diffuse></material></visual>
+      <visual name="guard_bl"><pose>-1.36  0.51 0.18 0 0 0</pose><geometry><box><size>0.12 0.12 0.30</size></box></geometry>
+        <material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.96 0.76 0.06 1</diffuse></material></visual>
+      <visual name="guard_br"><pose> 1.36  0.51 0.18 0 0 0</pose><geometry><box><size>0.12 0.12 0.30</size></box></geometry>
+        <material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.96 0.76 0.06 1</diffuse></material></visual>
+
+      <!-- 4 Royal Blue Uprights (matching Image 1!) -->
+      <visual name="post_fl"><pose>-1.36 -0.51 2.40 0 0 0</pose><geometry><box><size>0.085 0.085 4.80</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse><specular>0.35 0.38 0.45 1</specular></material></visual>
+      <visual name="post_fr"><pose> 1.36 -0.51 2.40 0 0 0</pose><geometry><box><size>0.085 0.085 4.80</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse><specular>0.35 0.38 0.45 1</specular></material></visual>
+      <visual name="post_bl"><pose>-1.36  0.51 2.40 0 0 0</pose><geometry><box><size>0.085 0.085 4.80</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse><specular>0.35 0.38 0.45 1</specular></material></visual>
+      <visual name="post_br"><pose> 1.36  0.51 2.40 0 0 0</pose><geometry><box><size>0.085 0.085 4.80</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse><specular>0.35 0.38 0.45 1</specular></material></visual>
+
+      <!-- Left Side End-Frame Bracing (Royal Blue) -->
+      <visual name="br_l_h1"><pose>-1.36 0 0.40 0 0 0</pose><geometry><box><size>0.036 1.00 0.036</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse></material></visual>
+      <visual name="br_l_h2"><pose>-1.36 0 1.65 0 0 0</pose><geometry><box><size>0.036 1.00 0.036</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse></material></visual>
+      <visual name="br_l_h3"><pose>-1.36 0 2.95 0 0 0</pose><geometry><box><size>0.036 1.00 0.036</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse></material></visual>
+      <visual name="br_l_h4"><pose>-1.36 0 4.30 0 0 0</pose><geometry><box><size>0.036 1.00 0.036</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse></material></visual>
+      <visual name="br_l_d1"><pose>-1.36 0 1.02 0.88 0 0</pose><geometry><box><size>0.030 1.48 0.030</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse></material></visual>
+      <visual name="br_l_d2"><pose>-1.36 0 2.30 -0.90 0 0</pose><geometry><box><size>0.030 1.52 0.030</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse></material></visual>
+      <visual name="br_l_d3"><pose>-1.36 0 3.62 0.92 0 0</pose><geometry><box><size>0.030 1.56 0.030</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse></material></visual>
+
+      <!-- Right Side End-Frame Bracing (Royal Blue) -->
+      <visual name="br_r_h1"><pose> 1.36 0 0.40 0 0 0</pose><geometry><box><size>0.036 1.00 0.036</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse></material></visual>
+      <visual name="br_r_h2"><pose> 1.36 0 1.65 0 0 0</pose><geometry><box><size>0.036 1.00 0.036</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse></material></visual>
+      <visual name="br_r_h3"><pose> 1.36 0 2.95 0 0 0</pose><geometry><box><size>0.036 1.00 0.036</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse></material></visual>
+      <visual name="br_r_h4"><pose> 1.36 0 4.30 0 0 0</pose><geometry><box><size>0.036 1.00 0.036</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse></material></visual>
+      <visual name="br_r_d1"><pose> 1.36 0 1.02 0.88 0 0</pose><geometry><box><size>0.030 1.48 0.030</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse></material></visual>
+      <visual name="br_r_d2"><pose> 1.36 0 2.30 -0.90 0 0</pose><geometry><box><size>0.030 1.52 0.030</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse></material></visual>
+      <visual name="br_r_d3"><pose> 1.36 0 3.62 0.92 0 0</pose><geometry><box><size>0.030 1.56 0.030</size></box></geometry>
+        <material><ambient>0.05 0.20 0.48 1</ambient><diffuse>0.07 0.28 0.62 1</diffuse></material></visual>
+
+      <!-- Safety Orange Horizontal Load Beams — Level 1 (top at z = 1.35 m) -->
+      <visual name="beam_1f"><pose>0 -0.51 1.29 0 0 0</pose><geometry><box><size>2.68 0.06 0.12</size></box></geometry>
+        <material><ambient>0.88 0.36 0.02 1</ambient><diffuse>0.96 0.44 0.04 1</diffuse><specular>0.32 0.28 0.22 1</specular></material></visual>
+      <visual name="beam_1b"><pose>0  0.51 1.29 0 0 0</pose><geometry><box><size>2.68 0.06 0.12</size></box></geometry>
+        <material><ambient>0.88 0.36 0.02 1</ambient><diffuse>0.96 0.44 0.04 1</diffuse><specular>0.32 0.28 0.22 1</specular></material></visual>
+      <visual name="deck_1"><pose>0 0 1.34 0 0 0</pose><geometry><box><size>2.64 0.96 0.022</size></box></geometry>
+        <material><ambient>0.48 0.50 0.53 1</ambient><diffuse>0.58 0.60 0.63 1</diffuse><specular>0.25 0.25 0.27 1</specular></material></visual>
+
+      <!-- Safety Orange Horizontal Load Beams — Level 2 (top at z = 2.70 m) -->
+      <visual name="beam_2f"><pose>0 -0.51 2.64 0 0 0</pose><geometry><box><size>2.68 0.06 0.12</size></box></geometry>
+        <material><ambient>0.88 0.36 0.02 1</ambient><diffuse>0.96 0.44 0.04 1</diffuse><specular>0.32 0.28 0.22 1</specular></material></visual>
+      <visual name="beam_2b"><pose>0  0.51 2.64 0 0 0</pose><geometry><box><size>2.68 0.06 0.12</size></box></geometry>
+        <material><ambient>0.88 0.36 0.02 1</ambient><diffuse>0.96 0.44 0.04 1</diffuse><specular>0.32 0.28 0.22 1</specular></material></visual>
+      <visual name="deck_2"><pose>0 0 2.69 0 0 0</pose><geometry><box><size>2.64 0.96 0.022</size></box></geometry>
+        <material><ambient>0.48 0.50 0.53 1</ambient><diffuse>0.58 0.60 0.63 1</diffuse><specular>0.25 0.25 0.27 1</specular></material></visual>
+
+      <!-- Safety Orange Horizontal Load Beams — Level 3 (top at z = 4.05 m) -->
+      <visual name="beam_3f"><pose>0 -0.51 3.99 0 0 0</pose><geometry><box><size>2.68 0.06 0.12</size></box></geometry>
+        <material><ambient>0.88 0.36 0.02 1</ambient><diffuse>0.96 0.44 0.04 1</diffuse><specular>0.32 0.28 0.22 1</specular></material></visual>
+      <visual name="beam_3b"><pose>0  0.51 3.99 0 0 0</pose><geometry><box><size>2.68 0.06 0.12</size></box></geometry>
+        <material><ambient>0.88 0.36 0.02 1</ambient><diffuse>0.96 0.44 0.04 1</diffuse><specular>0.32 0.28 0.22 1</specular></material></visual>
+      <visual name="deck_3"><pose>0 0 4.04 0 0 0</pose><geometry><box><size>2.64 0.96 0.022</size></box></geometry>
+        <material><ambient>0.48 0.50 0.53 1</ambient><diffuse>0.58 0.60 0.63 1</diffuse><specular>0.25 0.25 0.27 1</specular></material></visual>
+
+      <!-- End Beam Connector Plates (orange clip accents) -->
+      <visual name="label_bay_1"><pose>-1.10 -0.543 1.29 0 0 0</pose><geometry><box><size>0.24 0.006 0.06</size></box></geometry>
+        <material><ambient>0.92 0.92 0.92 1</ambient><diffuse>0.96 0.96 0.96 1</diffuse></material></visual>
+      <visual name="label_bay_2"><pose>-1.10 -0.543 2.64 0 0 0</pose><geometry><box><size>0.24 0.006 0.06</size></box></geometry>
+        <material><ambient>0.92 0.92 0.92 1</ambient><diffuse>0.96 0.96 0.96 1</diffuse></material></visual>
+      <visual name="label_bay_3"><pose>-1.10 -0.543 3.99 0 0 0</pose><geometry><box><size>0.24 0.006 0.06</size></box></geometry>
+        <material><ambient>0.92 0.92 0.92 1</ambient><diffuse>0.96 0.96 0.96 1</diffuse></material></visual>
+    </link>
+  </model>
+</sdf>

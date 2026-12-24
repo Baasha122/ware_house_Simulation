@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="cardboard_box_orange">
+    <static>true</static>
+    <link name="box_link">
+      <collision name="col"><pose>0 0 0.17 0 0 0</pose><geometry><box><size>0.44 0.36 0.34</size></box></geometry></collision>
+      <visual name="body"><pose>0 0 0.17 0 0 0</pose><geometry><box><size>0.44 0.36 0.34</size></box></geometry>
+        <material><ambient>0.82 0.34 0.05 1</ambient><diffuse>0.94 0.44 0.08 1</diffuse><specular>0.15 0.12 0.10 1</specular></material></visual>
+      <visual name="stripe"><pose>0 0 0.25 0 0 0</pose><geometry><box><size>0.444 0.364 0.032</size></box></geometry>
+        <material><ambient>0.12 0.13 0.15 1</ambient><diffuse>0.16 0.18 0.20 1</diffuse></material></visual>
+      <visual name="label"><pose>0 -0.183 0.14 0 0 0</pose><geometry><box><size>0.11 0.003 0.07</size></box></geometry>
+        <material><ambient>0.92 0.92 0.92 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material></visual>
+    </link>
+  </model>
+</sdf>

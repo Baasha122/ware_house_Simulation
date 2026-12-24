@@ -1,0 +1,7 @@
+Metadata-Version: 2.1
+Name: warehouse-agv-pkg
+Version: 1.0.0
+Summary: Smart Warehouse Digital Twin ROS 2 Jazzy package for AGV-EB300.
+Maintainer: Smart Warehouse Team
+Maintainer-email: owner@example.com
+License: Apache-2.0

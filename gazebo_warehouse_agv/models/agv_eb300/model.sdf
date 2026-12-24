@@ -1,0 +1,375 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="agv_eb300">
+    <static>false</static>
+    <self_collide>false</self_collide>
+
+    <!-- ================================================================== -->
+    <!-- BASE CHASSIS (Orange upper shell + matte-black skirt, Image 1 look) -->
+    <!-- ================================================================== -->
+    <link name="base_footprint">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.02 0 0.16 0 0 0</pose>
+        <mass>48.0</mass>
+        <inertia>
+          <ixx>1.85</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>4.20</iyy><iyz>0</iyz>
+          <izz>5.10</izz>
+        </inertia>
+      </inertial>
+
+      <!-- Main Chassis Collision (bottom clearance z=0.055, deck top EXACTLY z=0.380 m) -->
+      <collision name="col_chassis_lower">
+        <pose>0 0 0.165 0 0 0</pose>
+        <geometry><box><size>0.94 0.56 0.22</size></box></geometry>
+      </collision>
+      <collision name="col_chassis_deck">
+        <pose>0 0 0.325 0 0 0</pose>
+        <geometry><box><size>0.96 0.58 0.11</size></box></geometry>
+        <surface>
+          <friction><ode><mu>1.8</mu><mu2>1.8</mu2></ode></friction>
+          <contact><ode><kp>100000</kp><kd>100</kd><max_vel>0.1</max_vel><min_depth>0.0005</min_depth></ode></contact>
+        </surface>
+      </collision>
+
+      <!-- Matte-Black Lower Skirt & Bumper Body -->
+      <visual name="skirt_core"><pose>0 0 0.155 0 0 0</pose><geometry><box><size>0.82 0.58 0.21</size></box></geometry>
+        <material><ambient>0.08 0.09 0.10 1</ambient><diffuse>0.11 0.12 0.14 1</diffuse><specular>0.25 0.26 0.28 1</specular></material></visual>
+      <visual name="skirt_front"><pose>0.41 0 0.155 0 0 0</pose><geometry><box><size>0.16 0.42 0.21</size></box></geometry>
+        <material><ambient>0.08 0.09 0.10 1</ambient><diffuse>0.11 0.12 0.14 1</diffuse><specular>0.25 0.26 0.28 1</specular></material></visual>
+      <visual name="skirt_rear"><pose>-0.41 0 0.155 0 0 0</pose><geometry><box><size>0.16 0.42 0.21</size></box></geometry>
+        <material><ambient>0.08 0.09 0.10 1</ambient><diffuse>0.11 0.12 0.14 1</diffuse><specular>0.25 0.26 0.28 1</specular></material></visual>
+      <!-- Rounded Corner Cylinders (Black Skirt) -->
+      <visual name="sk_fl"><pose> 0.41  0.21 0.155 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>0.21</length></cylinder></geometry>
+        <material><ambient>0.08 0.09 0.10 1</ambient><diffuse>0.11 0.12 0.14 1</diffuse></material></visual>
+      <visual name="sk_fr"><pose> 0.41 -0.21 0.155 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>0.21</length></cylinder></geometry>
+        <material><ambient>0.08 0.09 0.10 1</ambient><diffuse>0.11 0.12 0.14 1</diffuse></material></visual>
+      <visual name="sk_bl"><pose>-0.41  0.21 0.155 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>0.21</length></cylinder></geometry>
+        <material><ambient>0.08 0.09 0.10 1</ambient><diffuse>0.11 0.12 0.14 1</diffuse></material></visual>
+      <visual name="sk_br"><pose>-0.41 -0.21 0.155 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>0.21</length></cylinder></geometry>
+        <material><ambient>0.08 0.09 0.10 1</ambient><diffuse>0.11 0.12 0.14 1</diffuse></material></visual>
+
+      <!-- Bright Industrial Safety Orange Upper Shell (Image 1!) -->
+      <visual name="shell_core"><pose>0 0 0.318 0 0 0</pose><geometry><box><size>0.82 0.59 0.12</size></box></geometry>
+        <material><ambient>0.90 0.36 0.02 1</ambient><diffuse>0.97 0.44 0.04 1</diffuse><specular>0.42 0.34 0.25 1</specular></material></visual>
+      <visual name="shell_front"><pose>0.41 0 0.318 0 0 0</pose><geometry><box><size>0.16 0.43 0.12</size></box></geometry>
+        <material><ambient>0.90 0.36 0.02 1</ambient><diffuse>0.97 0.44 0.04 1</diffuse><specular>0.42 0.34 0.25 1</specular></material></visual>
+      <visual name="shell_rear"><pose>-0.41 0 0.318 0 0 0</pose><geometry><box><size>0.16 0.43 0.12</size></box></geometry>
+        <material><ambient>0.90 0.36 0.02 1</ambient><diffuse>0.97 0.44 0.04 1</diffuse><specular>0.42 0.34 0.25 1</specular></material></visual>
+      <visual name="sh_fl"><pose> 0.41  0.215 0.318 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>0.12</length></cylinder></geometry>
+        <material><ambient>0.90 0.36 0.02 1</ambient><diffuse>0.97 0.44 0.04 1</diffuse><specular>0.42 0.34 0.25 1</specular></material></visual>
+      <visual name="sh_fr"><pose> 0.41 -0.215 0.318 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>0.12</length></cylinder></geometry>
+        <material><ambient>0.90 0.36 0.02 1</ambient><diffuse>0.97 0.44 0.04 1</diffuse><specular>0.42 0.34 0.25 1</specular></material></visual>
+      <visual name="sh_bl"><pose>-0.41  0.215 0.318 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>0.12</length></cylinder></geometry>
+        <material><ambient>0.90 0.36 0.02 1</ambient><diffuse>0.97 0.44 0.04 1</diffuse><specular>0.42 0.34 0.25 1</specular></material></visual>
+      <visual name="sh_br"><pose>-0.41 -0.215 0.318 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>0.12</length></cylinder></geometry>
+        <material><ambient>0.90 0.36 0.02 1</ambient><diffuse>0.97 0.44 0.04 1</diffuse><specular>0.42 0.34 0.25 1</specular></material></visual>
+
+      <!-- Glowing Cyan-Blue Bumper LED Status Strips (signature Image 1 detail!) -->
+      <visual name="led_front_l"><pose> 0.492  0.14 0.245 0 0 0</pose><geometry><box><size>0.012 0.17 0.022</size></box></geometry>
+        <material><ambient>0.12 0.72 1.00 1</ambient><diffuse>0.22 0.86 1.00 1</diffuse><emissive>0.18 0.78 1.00 1</emissive></material></visual>
+      <visual name="led_front_r"><pose> 0.492 -0.14 0.245 0 0 0</pose><geometry><box><size>0.012 0.17 0.022</size></box></geometry>
+        <material><ambient>0.12 0.72 1.00 1</ambient><diffuse>0.22 0.86 1.00 1</diffuse><emissive>0.18 0.78 1.00 1</emissive></material></visual>
+      <visual name="led_side_fl"><pose> 0.34  0.292 0.245 0 0 0</pose><geometry><box><size>0.16 0.012 0.022</size></box></geometry>
+        <material><ambient>0.12 0.72 1.00 1</ambient><diffuse>0.22 0.86 1.00 1</diffuse><emissive>0.18 0.78 1.00 1</emissive></material></visual>
+      <visual name="led_side_fr"><pose> 0.34 -0.292 0.245 0 0 0</pose><geometry><box><size>0.16 0.012 0.022</size></box></geometry>
+        <material><ambient>0.12 0.72 1.00 1</ambient><diffuse>0.22 0.86 1.00 1</diffuse><emissive>0.18 0.78 1.00 1</emissive></material></visual>
+      <visual name="led_rear_l"><pose>-0.492  0.14 0.245 0 0 0</pose><geometry><box><size>0.012 0.17 0.022</size></box></geometry>
+        <material><ambient>0.12 0.72 1.00 1</ambient><diffuse>0.22 0.86 1.00 1</diffuse><emissive>0.18 0.78 1.00 1</emissive></material></visual>
+      <visual name="led_rear_r"><pose>-0.492 -0.14 0.245 0 0 0</pose><geometry><box><size>0.012 0.17 0.022</size></box></geometry>
+        <material><ambient>0.12 0.72 1.00 1</ambient><diffuse>0.22 0.86 1.00 1</diffuse><emissive>0.18 0.78 1.00 1</emissive></material></visual>
+
+      <!-- Front Louvered Cooling Vent & Safety Warning Decal -->
+      <visual name="vent_frame"><pose>0.492 0 0.13 0 0 0</pose><geometry><box><size>0.010 0.18 0.07</size></box></geometry>
+        <material><ambient>0.04 0.05 0.06 1</ambient><diffuse>0.06 0.07 0.08 1</diffuse></material></visual>
+      <visual name="caution_decal"><pose>0.36 -0.293 0.14 0 0 0</pose><geometry><box><size>0.06 0.004 0.05</size></box></geometry>
+        <material><ambient>0.94 0.56 0.04 1</ambient><diffuse>0.98 0.64 0.08 1</diffuse></material></visual>
+
+      <!-- Top Dark Mounting Plate for EB300 6-DOF Arm (top EXACTLY z=0.380 m, zero z-fighting) -->
+      <visual name="arm_mount_plate"><pose>-0.16 0 0.379 0 0 0</pose><geometry><box><size>0.38 0.44 0.004</size></box></geometry>
+        <material><ambient>0.07 0.08 0.10 1</ambient><diffuse>0.11 0.12 0.15 1</diffuse><specular>0.35 0.36 0.40 1</specular></material></visual>
+
+      <!-- Front Cargo Deck Anti-Slip Mat (center at x = +0.26, y = 0.0, top EXACTLY z=0.380 m) -->
+      <visual name="cargo_mat"><pose>0.26 0 0.379 0 0 0</pose><geometry><box><size>0.34 0.38 0.004</size></box></geometry>
+        <material><ambient>0.11 0.12 0.14 1</ambient><diffuse>0.15 0.17 0.20 1</diffuse></material></visual>
+      <!-- Subtle Corner Guides on Front Cargo Deck -->
+      <visual name="cargo_lip_b"><pose>0.095 0 0.390 0 0 0</pose><geometry><box><size>0.018 0.36 0.018</size></box></geometry>
+        <material><ambient>0.12 0.13 0.15 1</ambient><diffuse>0.16 0.18 0.20 1</diffuse></material></visual>
+
+      <!-- Front RGB-D Camera Bar (LiDAR sensors removed for pure line-following) -->
+      <visual name="cam_bar"><pose>0.492 0 0.315 0 0 0</pose><geometry><box><size>0.024 0.11 0.028</size></box></geometry>
+        <material><ambient>0.06 0.07 0.09 1</ambient><diffuse>0.10 0.11 0.14 1</diffuse><specular>0.55 0.60 0.68 1</specular></material></visual>
+
+    </link>
+
+    <!-- ================================================================== -->
+    <!-- DEDICATED SENSOR LINKS (SDF 1.9 schema-valid, zero warnings)       -->
+    <!-- ================================================================== -->
+    <link name="camera_link">
+      <pose>0.505 0 0.315 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia></inertial>
+      <sensor name="front_rgbd_camera" type="rgbd_camera">
+        <topic>/camera</topic>
+        <update_rate>10</update_rate>
+        <always_on>true</always_on>
+        <camera>
+          <horizontal_fov>1.22</horizontal_fov>
+          <image><width>640</width><height>360</height><format>R8G8B8</format></image>
+          <clip><near>0.15</near><far>20.0</far></clip>
+        </camera>
+      </sensor>
+    </link>
+    <joint name="camera_joint" type="fixed">
+      <parent>base_footprint</parent><child>camera_link</child>
+    </joint>
+
+    <link name="imu_link">
+      <pose>0 0 0.18 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia></inertial>
+      <sensor name="agv_imu" type="imu">
+        <topic>/imu</topic>
+        <update_rate>50</update_rate>
+        <always_on>true</always_on>
+      </sensor>
+    </link>
+    <joint name="imu_joint" type="fixed">
+      <parent>base_footprint</parent><child>imu_link</child>
+    </joint>
+
+    <!-- ================================================================== -->
+    <!-- DIFFERENTIAL DRIVE WHEELS + LOW-FRICTION CASTERS                   -->
+    <!-- ================================================================== -->
+    <link name="left_wheel">
+      <pose>0 0.255 0.085 -1.5707963 0 0</pose>
+      <inertial><mass>2.2</mass><inertia><ixx>0.0046</ixx><iyy>0.0046</iyy><izz>0.0080</izz></inertia></inertial>
+      <collision name="col">
+        <geometry><cylinder><radius>0.085</radius><length>0.055</length></cylinder></geometry>
+        <surface><friction><ode><mu>1.4</mu><mu2>1.4</mu2></ode></friction></surface>
+      </collision>
+      <visual name="vis"><geometry><cylinder><radius>0.085</radius><length>0.055</length></cylinder></geometry>
+        <material><ambient>0.10 0.11 0.12 1</ambient><diffuse>0.14 0.15 0.16 1</diffuse></material></visual>
+      <visual name="hub"><geometry><cylinder><radius>0.042</radius><length>0.060</length></cylinder></geometry>
+        <material><ambient>0.65 0.68 0.72 1</ambient><diffuse>0.78 0.80 0.84 1</diffuse></material></visual>
+    </link>
+    <joint name="left_wheel_joint" type="revolute">
+      <parent>base_footprint</parent><child>left_wheel</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+
+    <link name="right_wheel">
+      <pose>0 -0.255 0.085 -1.5707963 0 0</pose>
+      <inertial><mass>2.2</mass><inertia><ixx>0.0046</ixx><iyy>0.0046</iyy><izz>0.0080</izz></inertia></inertial>
+      <collision name="col">
+        <geometry><cylinder><radius>0.085</radius><length>0.055</length></cylinder></geometry>
+        <surface><friction><ode><mu>1.4</mu><mu2>1.4</mu2></ode></friction></surface>
+      </collision>
+      <visual name="vis"><geometry><cylinder><radius>0.085</radius><length>0.055</length></cylinder></geometry>
+        <material><ambient>0.10 0.11 0.12 1</ambient><diffuse>0.14 0.15 0.16 1</diffuse></material></visual>
+      <visual name="hub"><geometry><cylinder><radius>0.042</radius><length>0.060</length></cylinder></geometry>
+        <material><ambient>0.65 0.68 0.72 1</ambient><diffuse>0.78 0.80 0.84 1</diffuse></material></visual>
+    </link>
+    <joint name="right_wheel_joint" type="revolute">
+      <parent>base_footprint</parent><child>right_wheel</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+
+    <link name="front_caster">
+      <pose>0.36 0 0.045 0 0 0</pose>
+      <inertial><mass>0.6</mass><inertia><ixx>0.0005</ixx><iyy>0.0005</iyy><izz>0.0005</izz></inertia></inertial>
+      <collision name="col">
+        <geometry><sphere><radius>0.045</radius></sphere></geometry>
+        <surface><friction><ode><mu>0.001</mu><mu2>0.001</mu2></ode></friction></surface>
+      </collision>
+      <visual name="vis"><geometry><sphere><radius>0.045</radius></sphere></geometry>
+        <material><ambient>0.18 0.19 0.22 1</ambient><diffuse>0.24 0.25 0.28 1</diffuse></material></visual>
+    </link>
+    <joint name="front_caster_joint" type="fixed">
+      <parent>base_footprint</parent><child>front_caster</child>
+    </joint>
+
+    <link name="rear_caster">
+      <pose>-0.36 0 0.045 0 0 0</pose>
+      <inertial><mass>0.6</mass><inertia><ixx>0.0005</ixx><iyy>0.0005</iyy><izz>0.0005</izz></inertia></inertial>
+      <collision name="col">
+        <geometry><sphere><radius>0.045</radius></sphere></geometry>
+        <surface><friction><ode><mu>0.001</mu><mu2>0.001</mu2></ode></friction></surface>
+      </collision>
+      <visual name="vis"><geometry><sphere><radius>0.045</radius></sphere></geometry>
+        <material><ambient>0.18 0.19 0.22 1</ambient><diffuse>0.24 0.25 0.28 1</diffuse></material></visual>
+    </link>
+    <joint name="rear_caster_joint" type="fixed">
+      <parent>base_footprint</parent><child>rear_caster</child>
+    </joint>
+
+    <!-- ================================================================== -->
+    <!-- EB300 6-DOF ROBOTIC ARM + EBG-20 GRIPPER (EXACT REAL CAD STLs!)    -->
+    <!-- Mounted at (-0.140, 0.000, +0.380) on AGV deck; white & black look -->
+    <!-- ================================================================== -->
+    <joint name="arm_mount_fixed" type="fixed">
+      <parent>base_footprint</parent>
+      <child>link0_base</child>
+    </joint>
+
+    <link name="link0_base">
+      <pose>-0.1400 0.0000 0.3800 0 0 0</pose>
+      <inertial><mass>0.90</mass><inertia><ixx>0.0014</ixx><iyy>0.0014</iyy><izz>0.0025</izz></inertia></inertial>
+      <visual name="vis"><geometry><mesh><uri>model://agv_eb300/meshes/link0_base.stl</uri></mesh></geometry>
+        <material><ambient>0.10 0.11 0.13 1</ambient><diffuse>0.14 0.15 0.18 1</diffuse><specular>0.38 0.38 0.42 1</specular></material>
+      </visual>
+      <collision name="col"><pose>0 0 0.019 0 0 0</pose><geometry><cylinder><radius>0.075</radius><length>0.038</length></cylinder></geometry></collision>
+    </link>
+
+    <link name="link1_j1">
+      <pose>-0.1400 0.0000 0.4180 0 0 0</pose>
+      <inertial><mass>0.75</mass><inertia><ixx>0.0012</ixx><iyy>0.0012</iyy><izz>0.0011</izz></inertia></inertial>
+      <visual name="vis"><geometry><mesh><uri>model://agv_eb300/meshes/link1_j1.stl</uri></mesh></geometry>
+        <material><ambient>0.86 0.88 0.90 1</ambient><diffuse>0.94 0.95 0.97 1</diffuse><specular>0.35 0.36 0.40 1</specular></material>
+      </visual>
+      <collision name="col"><pose>0 0 0.057 0 0 0</pose><geometry><cylinder><radius>0.054</radius><length>0.110</length></cylinder></geometry></collision>
+    </link>
+    <joint name="j1_base_yaw" type="revolute">
+      <parent>link0_base</parent><child>link1_j1</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-4.0</lower><upper>4.0</upper><effort>25</effort><velocity>1.8</velocity></limit></axis>
+    </joint>
+
+    <link name="link2_j2">
+      <pose>-0.2045 0.0000 0.4750 0 0 0</pose>
+      <inertial><mass>1.35</mass><inertia><ixx>0.0145</ixx><iyy>0.0145</iyy><izz>0.0014</izz></inertia></inertial>
+      <visual name="vis"><geometry><mesh><uri>model://agv_eb300/meshes/link2_j2.stl</uri></mesh></geometry>
+        <material><ambient>0.86 0.88 0.90 1</ambient><diffuse>0.94 0.95 0.97 1</diffuse><specular>0.35 0.36 0.40 1</specular></material>
+      </visual>
+      <collision name="col"><pose>-0.0575 0 0.174 0 0 0</pose><geometry><cylinder><radius>0.0445</radius><length>0.340</length></cylinder></geometry></collision>
+    </link>
+    <joint name="j2_shoulder_pitch" type="revolute">
+      <parent>link1_j1</parent><child>link2_j2</child>
+      <axis><xyz>1 0 0</xyz><limit><lower>-2.0</lower><upper>2.0</upper><effort>45</effort><velocity>1.4</velocity></limit></axis>
+    </joint>
+
+    <link name="link3_j3">
+      <pose>-0.2045 0.0000 0.8230 0 0 0</pose>
+      <inertial><mass>0.65</mass><inertia><ixx>0.0010</ixx><iyy>0.0010</iyy><izz>0.0009</izz></inertia></inertial>
+      <visual name="vis"><geometry><mesh><uri>model://agv_eb300/meshes/link3_j3.stl</uri></mesh></geometry>
+        <material><ambient>0.86 0.88 0.90 1</ambient><diffuse>0.94 0.95 0.97 1</diffuse><specular>0.35 0.36 0.40 1</specular></material>
+      </visual>
+      <collision name="col"><pose>0.0416 0 0.025 0 0 0</pose><geometry><cylinder><radius>0.050</radius><length>0.070</length></cylinder></geometry></collision>
+    </link>
+    <joint name="j3_elbow_pitch" type="revolute">
+      <parent>link2_j2</parent><child>link3_j3</child>
+      <axis><xyz>1 0 0</xyz><limit><lower>-2.35</lower><upper>2.35</upper><effort>30</effort><velocity>1.6</velocity></limit></axis>
+    </joint>
+
+    <link name="link4_j4">
+      <pose>-0.1629 0.0001 0.8800 0 0 0</pose>
+      <inertial><mass>0.70</mass><inertia><ixx>0.0042</ixx><iyy>0.0042</iyy><izz>0.0005</izz></inertia></inertial>
+      <visual name="vis"><geometry><mesh><uri>model://agv_eb300/meshes/link4_j4.stl</uri></mesh></geometry>
+        <material><ambient>0.86 0.88 0.90 1</ambient><diffuse>0.94 0.95 0.97 1</diffuse><specular>0.35 0.36 0.40 1</specular></material>
+      </visual>
+      <collision name="col"><pose>0 0 0.130 0 0 0</pose><geometry><cylinder><radius>0.0305</radius><length>0.250</length></cylinder></geometry></collision>
+    </link>
+    <joint name="j4_wrist1_roll" type="revolute">
+      <parent>link3_j3</parent><child>link4_j4</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-3.14159</lower><upper>3.14159</upper><effort>15</effort><velocity>2.0</velocity></limit></axis>
+    </joint>
+
+    <link name="link5_j5">
+      <pose>-0.2165 0.0000 1.1410 0 0 0</pose>
+      <inertial><mass>0.40</mass><inertia><ixx>0.0005</ixx><iyy>0.0005</iyy><izz>0.0004</izz></inertia></inertial>
+      <visual name="vis"><geometry><mesh><uri>model://agv_eb300/meshes/link5_j5.stl</uri></mesh></geometry>
+        <material><ambient>0.86 0.88 0.90 1</ambient><diffuse>0.94 0.95 0.97 1</diffuse><specular>0.35 0.36 0.40 1</specular></material>
+      </visual>
+      <collision name="col"><pose>-0.0455 0 0.024 0 0 0</pose><geometry><cylinder><radius>0.038</radius><length>0.070</length></cylinder></geometry></collision>
+    </link>
+    <joint name="j5_wrist2_pitch" type="revolute">
+      <parent>link4_j4</parent><child>link5_j5</child>
+      <axis><xyz>1 0 0</xyz><limit><lower>-2.3</lower><upper>2.3</upper><effort>15</effort><velocity>2.0</velocity></limit></axis>
+    </joint>
+
+    <link name="link6_j6">
+      <pose>-0.2620 0.0000 1.1940 0 0 0</pose>
+      <inertial><mass>0.32</mass><inertia><ixx>0.0003</ixx><iyy>0.0003</iyy><izz>0.0002</izz></inertia></inertial>
+      <visual name="vis"><geometry><mesh><uri>model://agv_eb300/meshes/link6_j6.stl</uri></mesh></geometry>
+        <material><ambient>0.10 0.11 0.13 1</ambient><diffuse>0.14 0.15 0.18 1</diffuse><specular>0.42 0.42 0.46 1</specular></material>
+      </visual>
+      <collision name="col"><pose>0 0 0.041 0 0 0</pose><geometry><box><size>0.085 0.052 0.082</size></box></geometry></collision>
+    </link>
+    <joint name="j6_wrist3_roll" type="revolute">
+      <parent>link5_j5</parent><child>link6_j6</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-3.14159</lower><upper>3.14159</upper><effort>8</effort><velocity>2.4</velocity></limit></axis>
+    </joint>
+
+    <link name="finger_left">
+      <pose>-0.2620 0.0000 1.1940 0 0 0</pose>
+      <inertial><mass>0.045</mass><inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia></inertial>
+      <visual name="vis"><geometry><mesh><uri>model://agv_eb300/meshes/finger_left.stl</uri></mesh></geometry>
+        <material><ambient>0.12 0.13 0.15 1</ambient><diffuse>0.16 0.18 0.21 1</diffuse><specular>0.45 0.45 0.50 1</specular></material>
+      </visual>
+      <collision name="col">
+        <pose>-0.02825 0 0.1135 0 0 0</pose>
+        <geometry><box><size>0.0085 0.021 0.0375</size></box></geometry>
+        <surface>
+          <friction><ode><mu>2.0</mu><mu2>2.0</mu2></ode></friction>
+          <contact><ode><kp>100000</kp><kd>100</kd><max_vel>0.1</max_vel><min_depth>0.0005</min_depth></ode></contact>
+        </surface>
+      </collision>
+    </link>
+    <joint name="gripper_left_joint" type="prismatic">
+      <parent>link6_j6</parent><child>finger_left</child>
+      <axis><xyz>1 0 0</xyz><limit><lower>0.0</lower><upper>0.024</upper><effort>25</effort><velocity>0.08</velocity></limit></axis>
+    </joint>
+
+    <link name="finger_right">
+      <pose>-0.2620 0.0000 1.1940 0 0 0</pose>
+      <inertial><mass>0.045</mass><inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia></inertial>
+      <visual name="vis"><geometry><mesh><uri>model://agv_eb300/meshes/finger_right.stl</uri></mesh></geometry>
+        <material><ambient>0.12 0.13 0.15 1</ambient><diffuse>0.16 0.18 0.21 1</diffuse><specular>0.45 0.45 0.50 1</specular></material>
+      </visual>
+      <collision name="col">
+        <pose>0.02825 0 0.1135 0 0 0</pose>
+        <geometry><box><size>0.0085 0.021 0.0375</size></box></geometry>
+        <surface>
+          <friction><ode><mu>2.0</mu><mu2>2.0</mu2></ode></friction>
+          <contact><ode><kp>100000</kp><kd>100</kd><max_vel>0.1</max_vel><min_depth>0.0005</min_depth></ode></contact>
+        </surface>
+      </collision>
+    </link>
+    <joint name="gripper_right_joint" type="prismatic">
+      <parent>link6_j6</parent><child>finger_right</child>
+      <axis><xyz>-1 0 0</xyz><limit><lower>0.0</lower><upper>0.024</upper><effort>25</effort><velocity>0.08</velocity></limit></axis>
+    </joint>
+
+    <!-- ================================================================== -->
+    <!-- GAZEBO HARMONIC PLUGINS: DiffDrive + Arm PID + JointStatePublisher -->
+    <!-- ================================================================== -->
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.51</wheel_separation>
+      <wheel_radius>0.085</wheel_radius>
+      <max_linear_acceleration>0.6</max_linear_acceleration>
+      <min_linear_acceleration>-0.8</min_linear_acceleration>
+      <max_angular_acceleration>1.0</max_angular_acceleration>
+      <min_angular_acceleration>-1.0</min_angular_acceleration>
+      <max_linear_velocity>1.0</max_linear_velocity>
+      <min_linear_velocity>-0.6</min_linear_velocity>
+      <max_angular_velocity>1.5</max_angular_velocity>
+      <min_angular_velocity>-1.5</min_angular_velocity>
+      <odom_publish_frequency>30</odom_publish_frequency>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+    </plugin>
+
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>j1_base_yaw</joint_name><p_gain>300</p_gain><d_gain>35</d_gain><i_gain>1.0</i_gain><i_max>6.0</i_max><i_min>-6.0</i_min></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>j2_shoulder_pitch</joint_name><p_gain>900</p_gain><d_gain>80</d_gain><i_gain>3.0</i_gain><i_max>12.0</i_max><i_min>-12.0</i_min></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>j3_elbow_pitch</joint_name><p_gain>600</p_gain><d_gain>55</d_gain><i_gain>2.0</i_gain><i_max>8.0</i_max><i_min>-8.0</i_min></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>j4_wrist1_roll</joint_name><p_gain>180</p_gain><d_gain>20</d_gain><i_gain>0.5</i_gain><i_max>4.0</i_max><i_min>-4.0</i_min></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>j5_wrist2_pitch</joint_name><p_gain>350</p_gain><d_gain>35</d_gain><i_gain>1.5</i_gain><i_max>5.0</i_max><i_min>-5.0</i_min></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>j6_wrist3_roll</joint_name><p_gain>150</p_gain><d_gain>15</d_gain><i_gain>0.5</i_gain><i_max>3.0</i_max><i_min>-3.0</i_min></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>gripper_left_joint</joint_name><p_gain>250</p_gain><d_gain>18</d_gain><i_gain>2.0</i_gain><i_max>5.0</i_max><i_min>-5.0</i_min></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>gripper_right_joint</joint_name><p_gain>250</p_gain><d_gain>18</d_gain><i_gain>2.0</i_gain><i_max>5.0</i_max><i_min>-5.0</i_min></plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
+  </model>
+</sdf>

@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="target_pickup_box">
+    <static>false</static>
+    <link name="box_link">
+      <inertial>
+        <pose>0 0 0.080 0 0 0</pose>
+        <mass>1.40</mass>
+        <inertia>
+          <ixx>0.0070</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.0095</iyy><iyz>0</iyz>
+          <izz>0.0105</izz>
+        </inertia>
+      </inertial>
+      <!-- Main Parcel Body Collision (0.24 x 0.18 x 0.16 m; bottom z=0.000, top z=0.160) -->
+      <collision name="col_body">
+        <pose>0 0 0.080 0 0 0</pose>
+        <geometry><box><size>0.24 0.18 0.16</size></box></geometry>
+        <surface>
+          <friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction>
+          <contact><ode><kp>50000</kp><kd>50</kd><max_vel>0.05</max_vel><min_depth>0.001</min_depth></ode></contact>
+        </surface>
+      </collision>
+      <!-- Top Grip Rail Collision (exact 36 mm X-width for EBG-20 jaws; center z=0.178 m) -->
+      <collision name="col_grip_rail">
+        <pose>0 0 0.178 0 0 0</pose>
+        <geometry><box><size>0.036 0.090 0.036</size></box></geometry>
+        <surface>
+          <friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction>
+          <contact><ode><kp>50000</kp><kd>50</kd><max_vel>0.05</max_vel><min_depth>0.001</min_depth></ode></contact>
+        </surface>
+      </collision>
+
+      <!-- Warm Kraft Cardboard Body -->
+      <visual name="body">
+        <pose>0 0 0.080 0 0 0</pose>
+        <geometry><box><size>0.24 0.18 0.16</size></box></geometry>
+        <material><ambient>0.46 0.31 0.16 1</ambient><diffuse>0.64 0.44 0.23 1</diffuse><specular>0.05 0.05 0.05 1</specular></material>
+      </visual>
+      <!-- High-Visibility Orange Priority Band -->
+      <visual name="priority_band">
+        <pose>0 0 0.082 0 0 0</pose>
+        <geometry><box><size>0.244 0.184 0.028</size></box></geometry>
+        <material><ambient>0.86 0.32 0.02 1</ambient><diffuse>0.98 0.42 0.04 1</diffuse></material>
+      </visual>
+      <!-- Packing Tape Strip -->
+      <visual name="tape_top">
+        <pose>0 0 0.161 0 0 0</pose>
+        <geometry><box><size>0.242 0.046 0.003</size></box></geometry>
+        <material><ambient>0.38 0.26 0.13 1</ambient><diffuse>0.52 0.36 0.18 1</diffuse></material>
+      </visual>
+      <!-- Crisp Shipping Labels -->
+      <visual name="label_f"><pose>0.05 -0.091 0.120 0 0 0</pose><geometry><box><size>0.08 0.003 0.045</size></box></geometry>
+        <material><ambient>0.86 0.86 0.84 1</ambient><diffuse>0.96 0.96 0.94 1</diffuse></material></visual>
+      <visual name="label_b"><pose>-0.05 0.091 0.120 0 0 0</pose><geometry><box><size>0.08 0.003 0.045</size></box></geometry>
+        <material><ambient>0.86 0.86 0.84 1</ambient><diffuse>0.96 0.96 0.94 1</diffuse></material></visual>
+      <!-- Top Handling Strap Block (exact 36 mm jaw capture width) -->
+      <visual name="grip_rail">
+        <pose>0 0 0.178 0 0 0</pose>
+        <geometry><box><size>0.036 0.090 0.036</size></box></geometry>
+        <material><ambient>0.08 0.09 0.11 1</ambient><diffuse>0.14 0.16 0.19 1</diffuse><specular>0.35 0.35 0.40 1</specular></material>
+      </visual>
+      <visual name="grip_accent">
+        <pose>0 0 0.197 0 0 0</pose>
+        <geometry><box><size>0.024 0.076 0.003</size></box></geometry>
+        <material><ambient>0.92 0.40 0.02 1</ambient><diffuse>0.99 0.48 0.05 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

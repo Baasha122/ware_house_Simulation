@@ -1,0 +1,392 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="smart_warehouse">
+    <!-- ================================================================== -->
+    <!-- SMART WAREHOUSE DIGITAL TWIN — 30 m x 20 m x 8 m FULLY ENCLOSED    -->
+    <!-- Gazebo Harmonic + ROS 2 Jazzy + AGV-EB300 Mobile Manipulator       -->
+    <!-- Layout inspired by uploaded floor plan & blue/orange rack scene    -->
+    <!-- ================================================================== -->
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <scene>
+      <ambient>0.28 0.30 0.34 1</ambient>
+      <background>0.12 0.14 0.18 1</background>
+      <shadows>true</shadows>
+      <grid>false</grid>
+    </scene>
+
+    <!-- Interior Camera Spawn: Looking cleanly down the main aisle at HOME, RNE1 Pickup & Delivery -->
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>-2.8 -8.2 3.1 0 0.28 0.62</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+    <!-- Soft overhead directional key (balanced interior contrast matching reference image) -->
+    <light type="directional" name="interior_ambient_key">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 7.5 0 0 0</pose>
+      <diffuse>0.26 0.28 0.32 1</diffuse>
+      <specular>0.14 0.15 0.16 1</specular>
+      <direction>0.18 -0.14 -0.97</direction>
+    </light>
+
+    <!-- High-Bay LED Ceiling Lights (warm-neutral balanced industrial lighting) -->
+    <light type="point" name="led_w_n"><pose>-9.0  5.0 6.95 0 0 0</pose><cast_shadows>false</cast_shadows><diffuse>0.56 0.58 0.62 1</diffuse><specular>0.20 0.21 0.22 1</specular><attenuation><range>20</range><constant>0.55</constant><linear>0.045</linear><quadratic>0.012</quadratic></attenuation></light>
+    <light type="point" name="led_w_c"><pose>-9.0  0.0 6.95 0 0 0</pose><cast_shadows>false</cast_shadows><diffuse>0.64 0.66 0.70 1</diffuse><specular>0.24 0.25 0.26 1</specular><attenuation><range>20</range><constant>0.50</constant><linear>0.04</linear><quadratic>0.010</quadratic></attenuation></light>
+    <light type="point" name="led_w_s"><pose>-9.0 -5.0 6.95 0 0 0</pose><cast_shadows>false</cast_shadows><diffuse>0.56 0.58 0.62 1</diffuse><specular>0.20 0.21 0.22 1</specular><attenuation><range>20</range><constant>0.55</constant><linear>0.045</linear><quadratic>0.012</quadratic></attenuation></light>
+
+    <light type="point" name="led_c_n"><pose>0.0  5.0 6.95 0 0 0</pose><cast_shadows>false</cast_shadows><diffuse>0.60 0.62 0.66 1</diffuse><specular>0.22 0.23 0.25 1</specular><attenuation><range>22</range><constant>0.50</constant><linear>0.04</linear><quadratic>0.010</quadratic></attenuation></light>
+    <light type="point" name="led_c_c"><pose>0.0  0.0 6.95 0 0 0</pose><cast_shadows>true</cast_shadows><diffuse>0.72 0.73 0.76 1</diffuse><specular>0.28 0.29 0.31 1</specular><attenuation><range>22</range><constant>0.46</constant><linear>0.036</linear><quadratic>0.009</quadratic></attenuation></light>
+    <light type="point" name="led_c_s"><pose>0.0 -5.0 6.95 0 0 0</pose><cast_shadows>false</cast_shadows><diffuse>0.62 0.64 0.68 1</diffuse><specular>0.24 0.25 0.26 1</specular><attenuation><range>22</range><constant>0.48</constant><linear>0.038</linear><quadratic>0.009</quadratic></attenuation></light>
+
+    <light type="point" name="led_e_n"><pose>9.0  5.0 6.95 0 0 0</pose><cast_shadows>false</cast_shadows><diffuse>0.58 0.60 0.64 1</diffuse><specular>0.22 0.23 0.24 1</specular><attenuation><range>20</range><constant>0.52</constant><linear>0.042</linear><quadratic>0.011</quadratic></attenuation></light>
+    <light type="point" name="led_e_c"><pose>9.0  0.0 6.95 0 0 0</pose><cast_shadows>false</cast_shadows><diffuse>0.68 0.70 0.74 1</diffuse><specular>0.26 0.27 0.28 1</specular><attenuation><range>20</range><constant>0.48</constant><linear>0.038</linear><quadratic>0.009</quadratic></attenuation></light>
+    <light type="point" name="led_e_s"><pose>9.0 -5.0 6.95 0 0 0</pose><cast_shadows>false</cast_shadows><diffuse>0.58 0.60 0.64 1</diffuse><specular>0.22 0.23 0.24 1</specular><attenuation><range>20</range><constant>0.52</constant><linear>0.042</linear><quadratic>0.011</quadratic></attenuation></light>
+
+    <!-- ================================================================== -->
+    <!-- 1. INDUSTRIAL CONCRETE FLOOR (top EXACTLY z = 0.000 m)             -->
+    <!-- ================================================================== -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="floor_link">
+        <collision name="col">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry><box><size>32 22 0.10</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="concrete_slab">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry><box><size>30.4 20.4 0.10</size></box></geometry>
+          <material>
+            <ambient>0.18 0.19 0.21 1</ambient>
+            <diffuse>0.27 0.29 0.32 1</diffuse>
+            <specular>0.10 0.10 0.12 1</specular>
+          </material>
+        </visual>
+        <!-- Subtle Concrete Expansion-Joint Grid Lines -->
+        <visual name="joint_x1"><pose>-10 0 0.0008 0 0 0</pose><geometry><box><size>0.025 20.0 0.001</size></box></geometry><material><ambient>0.25 0.26 0.28 1</ambient><diffuse>0.30 0.32 0.34 1</diffuse></material></visual>
+        <visual name="joint_x2"><pose> -5 0 0.0008 0 0 0</pose><geometry><box><size>0.025 20.0 0.001</size></box></geometry><material><ambient>0.25 0.26 0.28 1</ambient><diffuse>0.30 0.32 0.34 1</diffuse></material></visual>
+        <visual name="joint_x3"><pose>  0 0 0.0008 0 0 0</pose><geometry><box><size>0.025 20.0 0.001</size></box></geometry><material><ambient>0.25 0.26 0.28 1</ambient><diffuse>0.30 0.32 0.34 1</diffuse></material></visual>
+        <visual name="joint_x4"><pose>  5 0 0.0008 0 0 0</pose><geometry><box><size>0.025 20.0 0.001</size></box></geometry><material><ambient>0.25 0.26 0.28 1</ambient><diffuse>0.30 0.32 0.34 1</diffuse></material></visual>
+        <visual name="joint_x5"><pose> 10 0 0.0008 0 0 0</pose><geometry><box><size>0.025 20.0 0.001</size></box></geometry><material><ambient>0.25 0.26 0.28 1</ambient><diffuse>0.30 0.32 0.34 1</diffuse></material></visual>
+        <visual name="joint_y1"><pose>0 -5 0.0008 0 0 0</pose><geometry><box><size>30.0 0.025 0.001</size></box></geometry><material><ambient>0.25 0.26 0.28 1</ambient><diffuse>0.30 0.32 0.34 1</diffuse></material></visual>
+        <visual name="joint_y2"><pose>0  0 0.0008 0 0 0</pose><geometry><box><size>30.0 0.025 0.001</size></box></geometry><material><ambient>0.25 0.26 0.28 1</ambient><diffuse>0.30 0.32 0.34 1</diffuse></material></visual>
+        <visual name="joint_y3"><pose>0  5 0.0008 0 0 0</pose><geometry><box><size>30.0 0.025 0.001</size></box></geometry><material><ambient>0.25 0.26 0.28 1</ambient><diffuse>0.30 0.32 0.34 1</diffuse></material></visual>
+
+        <!-- Yellow AGV Travel Aisle Markings (Main E-W Highway y=+-1.75m, Cross-Aisle x=-2.7..+3.1) -->
+        <visual name="lane_ew_n_w"><pose>-7.2  1.76 0.002 0 0 0</pose><geometry><box><size>8.8 0.10 0.002</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <visual name="lane_ew_s_w"><pose>-7.2 -1.76 0.002 0 0 0</pose><geometry><box><size>8.8 0.10 0.002</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <visual name="lane_ew_n_e"><pose> 6.2  1.76 0.002 0 0 0</pose><geometry><box><size>6.0 0.10 0.002</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <visual name="lane_ew_s_e"><pose> 6.2 -1.76 0.002 0 0 0</pose><geometry><box><size>6.0 0.10 0.002</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <visual name="lane_ns_w"><pose>-2.72 -4.8 0.002 0 0 0</pose><geometry><box><size>0.10 6.0 0.002</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <visual name="lane_ns_e"><pose> 3.12 -4.8 0.002 0 0 0</pose><geometry><box><size>0.10 6.0 0.002</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+
+        <!-- Green Flow Arrows along Main Highway (Image 2 signature visual!) -->
+        <visual name="arr_1"><pose>-8.0 0.0 0.0025 0 0 0</pose><geometry><box><size>1.4 0.18 0.002</size></box></geometry><material><ambient>0.08 0.56 0.24 1</ambient><diffuse>0.12 0.72 0.32 1</diffuse></material></visual>
+        <visual name="arr_1h"><pose>-7.1 0.0 0.0025 0 0 0.785</pose><geometry><box><size>0.36 0.36 0.002</size></box></geometry><material><ambient>0.08 0.56 0.24 1</ambient><diffuse>0.12 0.72 0.32 1</diffuse></material></visual>
+        <visual name="arr_2"><pose>-3.5 0.0 0.0025 0 0 0</pose><geometry><box><size>1.4 0.18 0.002</size></box></geometry><material><ambient>0.08 0.56 0.24 1</ambient><diffuse>0.12 0.72 0.32 1</diffuse></material></visual>
+        <visual name="arr_2h"><pose>-2.6 0.0 0.0025 0 0 0.785</pose><geometry><box><size>0.36 0.36 0.002</size></box></geometry><material><ambient>0.08 0.56 0.24 1</ambient><diffuse>0.12 0.72 0.32 1</diffuse></material></visual>
+        <visual name="arr_3"><pose> 2.2 0.0 0.0025 0 0 0</pose><geometry><box><size>1.4 0.18 0.002</size></box></geometry><material><ambient>0.08 0.56 0.24 1</ambient><diffuse>0.12 0.72 0.32 1</diffuse></material></visual>
+        <visual name="arr_3h"><pose> 3.1 0.0 0.0025 0 0 0.785</pose><geometry><box><size>0.36 0.36 0.002</size></box></geometry><material><ambient>0.08 0.56 0.24 1</ambient><diffuse>0.12 0.72 0.32 1</diffuse></material></visual>
+        <visual name="arr_4"><pose> 7.5 0.0 0.0025 0 0 0</pose><geometry><box><size>1.4 0.18 0.002</size></box></geometry><material><ambient>0.08 0.56 0.24 1</ambient><diffuse>0.12 0.72 0.32 1</diffuse></material></visual>
+        <visual name="arr_4h"><pose> 8.4 0.0 0.0025 0 0 0.785</pose><geometry><box><size>0.36 0.36 0.002</size></box></geometry><material><ambient>0.08 0.56 0.24 1</ambient><diffuse>0.12 0.72 0.32 1</diffuse></material></visual>
+        <visual name="arr_home"><pose>0.0 -3.8 0.0025 0 0 1.5708</pose><geometry><box><size>1.4 0.18 0.002</size></box></geometry><material><ambient>0.08 0.56 0.24 1</ambient><diffuse>0.12 0.72 0.32 1</diffuse></material></visual>
+        <visual name="arr_home_h"><pose>0.0 -2.9 0.0025 0 0 0.785</pose><geometry><box><size>0.36 0.36 0.002</size></box></geometry><material><ambient>0.08 0.56 0.24 1</ambient><diffuse>0.12 0.72 0.32 1</diffuse></material></visual>
+
+        <!-- AGV HOME / EQUIPMENT PARKING FLOOR BOX (x=0.0, y=-6.8) -->
+        <visual name="home_pad"><pose>0.0 -6.8 0.0018 0 0 0</pose><geometry><box><size>2.0 2.0 0.002</size></box></geometry><material><ambient>0.12 0.32 0.22 1</ambient><diffuse>0.16 0.44 0.28 1</diffuse></material></visual>
+        <visual name="home_b_n"><pose>0.0 -5.8 0.0024 0 0 0</pose><geometry><box><size>2.12 0.10 0.002</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <visual name="home_b_s"><pose>0.0 -7.8 0.0024 0 0 0</pose><geometry><box><size>2.12 0.10 0.002</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <visual name="home_b_w"><pose>-1.0 -6.8 0.0024 0 0 0</pose><geometry><box><size>0.10 2.12 0.002</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <visual name="home_b_e"><pose> 1.0 -6.8 0.0024 0 0 0</pose><geometry><box><size>0.10 2.12 0.002</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+
+        <!-- FRONT DELIVERY ZONE FLOOR MARKINGS (inside East front shutter!) -->
+        <visual name="deliv_pad"><pose>12.0 0.4 0.0016 0 0 0</pose><geometry><box><size>3.4 3.4 0.002</size></box></geometry><material><ambient>0.16 0.28 0.22 1</ambient><diffuse>0.22 0.38 0.30 1</diffuse></material></visual>
+        <visual name="deliv_b_n"><pose>12.0  2.1 0.0024 0 0 0</pose><geometry><box><size>3.52 0.12 0.002</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <visual name="deliv_b_s"><pose>12.0 -1.3 0.0024 0 0 0</pose><geometry><box><size>3.52 0.12 0.002</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <visual name="deliv_b_w"><pose>10.3  0.4 0.0024 0 0 0</pose><geometry><box><size>0.12 3.52 0.002</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <visual name="deliv_b_e"><pose>13.7  0.4 0.0024 0 0 0</pose><geometry><box><size>0.12 3.52 0.002</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+
+        <!-- PICKUP ZONE FLOOR MARKING (facing RNE1 at x=5.2, y=1.35) -->
+        <visual name="pickup_pad"><pose>5.2 1.25 0.0018 0 0 0</pose><geometry><box><size>1.6 1.1 0.002</size></box></geometry><material><ambient>0.46 0.24 0.06 1</ambient><diffuse>0.64 0.34 0.08 1</diffuse></material></visual>
+
+        <!-- RECEIVING AREA ZONE BAND (West inbound doors) -->
+        <visual name="recv_pad"><pose>-13.3 0.0 0.0014 0 0 0</pose><geometry><box><size>2.8 11.2 0.002</size></box></geometry><material><ambient>0.26 0.32 0.38 1</ambient><diffuse>0.34 0.42 0.50 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- ================================================================== -->
+    <!-- 2. FULLY ENCLOSED 30x20x8m BUILDING SHELL (4 WALLS + COVERED ROOF) -->
+    <!-- ================================================================== -->
+    <model name="warehouse_building">
+      <static>true</static>
+      <link name="structure">
+        <!-- Collision for all 4 walls + solid overhead roof -->
+        <collision name="col_north"><pose>0  10.15 4.0 0 0 0</pose><geometry><box><size>30.6 0.30 8.0</size></box></geometry></collision>
+        <collision name="col_south"><pose>0 -10.15 4.0 0 0 0</pose><geometry><box><size>30.6 0.30 8.0</size></box></geometry></collision>
+        <collision name="col_west"><pose>-15.15 0 4.0 0 0 0</pose><geometry><box><size>0.30 20.6 8.0</size></box></geometry></collision>
+        <collision name="col_east"><pose> 15.15 0 4.0 0 0 0</pose><geometry><box><size>0.30 20.6 8.0</size></box></geometry></collision>
+        <collision name="col_roof"><pose>0 0 8.125 0 0 0</pose><geometry><box><size>30.6 20.6 0.25</size></box></geometry></collision>
+
+        <!-- North Wall (two-tone industrial cladding + concrete dado) -->
+        <visual name="n_dado"><pose>0  10.15 1.15 0 0 0</pose><geometry><box><size>30.6 0.30 2.30</size></box></geometry><material><ambient>0.32 0.34 0.36 1</ambient><diffuse>0.42 0.44 0.47 1</diffuse></material></visual>
+        <visual name="n_upper"><pose>0  10.15 5.15 0 0 0</pose><geometry><box><size>30.6 0.30 5.70</size></box></geometry><material><ambient>0.64 0.67 0.70 1</ambient><diffuse>0.76 0.79 0.82 1</diffuse></material></visual>
+        <visual name="n_stripe"><pose>0  9.99 2.32 0 0 0</pose><geometry><box><size>30.0 0.03 0.16</size></box></geometry><material><ambient>0.06 0.24 0.54 1</ambient><diffuse>0.08 0.32 0.68 1</diffuse></material></visual>
+
+        <!-- South Wall -->
+        <visual name="s_dado"><pose>0 -10.15 1.15 0 0 0</pose><geometry><box><size>30.6 0.30 2.30</size></box></geometry><material><ambient>0.32 0.34 0.36 1</ambient><diffuse>0.42 0.44 0.47 1</diffuse></material></visual>
+        <visual name="s_upper"><pose>0 -10.15 5.15 0 0 0</pose><geometry><box><size>30.6 0.30 5.70</size></box></geometry><material><ambient>0.64 0.67 0.70 1</ambient><diffuse>0.76 0.79 0.82 1</diffuse></material></visual>
+        <visual name="s_stripe"><pose>0 -9.99 2.32 0 0 0</pose><geometry><box><size>30.0 0.03 0.16</size></box></geometry><material><ambient>0.06 0.24 0.54 1</ambient><diffuse>0.08 0.32 0.68 1</diffuse></material></visual>
+
+        <!-- West Wall (Receiving / Inbound Dock with 2 roll-up shutter doors) -->
+        <visual name="w_dado"><pose>-15.15 0 1.15 0 0 0</pose><geometry><box><size>0.30 20.6 2.30</size></box></geometry><material><ambient>0.32 0.34 0.36 1</ambient><diffuse>0.42 0.44 0.47 1</diffuse></material></visual>
+        <visual name="w_upper"><pose>-15.15 0 5.15 0 0 0</pose><geometry><box><size>0.30 20.6 5.70</size></box></geometry><material><ambient>0.64 0.67 0.70 1</ambient><diffuse>0.76 0.79 0.82 1</diffuse></material></visual>
+        <visual name="w_shutter_1"><pose>-14.98 -3.6 2.15 0 0 0</pose><geometry><box><size>0.08 3.6 4.30</size></box></geometry><material><ambient>0.44 0.47 0.51 1</ambient><diffuse>0.56 0.60 0.65 1</diffuse><specular>0.35 0.36 0.40 1</specular></material></visual>
+        <visual name="w_shutter_1_f"><pose>-14.94 -3.6 4.35 0 0 0</pose><geometry><box><size>0.16 3.85 0.18</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <visual name="w_shutter_2"><pose>-14.98  3.6 2.15 0 0 0</pose><geometry><box><size>0.08 3.6 4.30</size></box></geometry><material><ambient>0.44 0.47 0.51 1</ambient><diffuse>0.56 0.60 0.65 1</diffuse><specular>0.35 0.36 0.40 1</specular></material></visual>
+        <visual name="w_shutter_2_f"><pose>-14.94  3.6 4.35 0 0 0</pose><geometry><box><size>0.16 3.85 0.18</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+
+        <!-- East Wall (Front Loading Shutter Door + Personnel Access Door) -->
+        <visual name="e_dado"><pose>15.15 0 1.15 0 0 0</pose><geometry><box><size>0.30 20.6 2.30</size></box></geometry><material><ambient>0.32 0.34 0.36 1</ambient><diffuse>0.42 0.44 0.47 1</diffuse></material></visual>
+        <visual name="e_upper"><pose>15.15 0 5.15 0 0 0</pose><geometry><box><size>0.30 20.6 5.70</size></box></geometry><material><ambient>0.64 0.67 0.70 1</ambient><diffuse>0.76 0.79 0.82 1</diffuse></material></visual>
+        <!-- Large Front Roll-Up Shutter Door (4.8m W x 4.6m H) -->
+        <visual name="e_shutter"><pose>14.98 0.0 2.30 0 0 0</pose><geometry><box><size>0.08 4.80 4.60</size></box></geometry><material><ambient>0.40 0.43 0.47 1</ambient><diffuse>0.52 0.56 0.60 1</diffuse><specular>0.38 0.40 0.44 1</specular></material></visual>
+        <visual name="e_shutter_top"><pose>14.94 0.0 4.68 0 0 0</pose><geometry><box><size>0.18 5.10 0.22</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <visual name="e_shutter_l"><pose>14.94 -2.48 2.30 0 0 0</pose><geometry><box><size>0.18 0.18 4.60</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <visual name="e_shutter_r"><pose>14.94  2.48 2.30 0 0 0</pose><geometry><box><size>0.18 0.18 4.60</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <!-- Small Personnel Access Door (1.1m W x 2.2m H) + Green Exit Sign -->
+        <visual name="e_person_door"><pose>14.98 -7.8 1.10 0 0 0</pose><geometry><box><size>0.07 1.10 2.20</size></box></geometry><material><ambient>0.22 0.24 0.28 1</ambient><diffuse>0.30 0.32 0.36 1</diffuse></material></visual>
+        <visual name="e_door_win"><pose>14.94 -7.8 1.55 0 0 0</pose><geometry><box><size>0.02 0.45 0.55</size></box></geometry><material><ambient>0.32 0.56 0.72 1</ambient><diffuse>0.46 0.70 0.86 1</diffuse></material></visual>
+        <visual name="e_exit_sign"><pose>14.94 -7.8 2.42 0 0 0</pose><geometry><box><size>0.05 0.56 0.22</size></box></geometry><material><ambient>0.08 0.78 0.32 1</ambient><diffuse>0.12 0.90 0.38 1</diffuse><emissive>0.10 0.72 0.28 1</emissive></material></visual>
+
+        <!-- Fully Covered Insulated Steel Roof (physically enclosed!) -->
+        <visual name="roof_deck"><pose>0 0 8.125 0 0 0</pose><geometry><box><size>30.6 20.6 0.25</size></box></geometry><material><ambient>0.28 0.30 0.34 1</ambient><diffuse>0.36 0.39 0.43 1</diffuse></material></visual>
+
+        <!-- 5 Steel Roof Support Trusses + Vertical Perimeter Columns -->
+        <visual name="truss_1"><pose>-10.0 0 7.42 0 0 0</pose><geometry><box><size>0.22 19.8 0.42</size></box></geometry><material><ambient>0.20 0.22 0.26 1</ambient><diffuse>0.28 0.30 0.35 1</diffuse></material></visual>
+        <visual name="truss_2"><pose> -5.0 0 7.42 0 0 0</pose><geometry><box><size>0.22 19.8 0.42</size></box></geometry><material><ambient>0.20 0.22 0.26 1</ambient><diffuse>0.28 0.30 0.35 1</diffuse></material></visual>
+        <visual name="truss_3"><pose>  0.0 0 7.42 0 0 0</pose><geometry><box><size>0.22 19.8 0.42</size></box></geometry><material><ambient>0.20 0.22 0.26 1</ambient><diffuse>0.28 0.30 0.35 1</diffuse></material></visual>
+        <visual name="truss_4"><pose>  5.0 0 7.42 0 0 0</pose><geometry><box><size>0.22 19.8 0.42</size></box></geometry><material><ambient>0.20 0.22 0.26 1</ambient><diffuse>0.28 0.30 0.35 1</diffuse></material></visual>
+        <visual name="truss_5"><pose> 10.0 0 7.42 0 0 0</pose><geometry><box><size>0.22 19.8 0.42</size></box></geometry><material><ambient>0.20 0.22 0.26 1</ambient><diffuse>0.28 0.30 0.35 1</diffuse></material></visual>
+        <visual name="purlin_n"><pose>0  5.0 7.72 0 0 0</pose><geometry><box><size>29.8 0.16 0.18</size></box></geometry><material><ambient>0.24 0.26 0.30 1</ambient><diffuse>0.32 0.34 0.38 1</diffuse></material></visual>
+        <visual name="purlin_c"><pose>0  0.0 7.72 0 0 0</pose><geometry><box><size>29.8 0.16 0.18</size></box></geometry><material><ambient>0.24 0.26 0.30 1</ambient><diffuse>0.32 0.34 0.38 1</diffuse></material></visual>
+        <visual name="purlin_s"><pose>0 -5.0 7.72 0 0 0</pose><geometry><box><size>29.8 0.16 0.18</size></box></geometry><material><ambient>0.24 0.26 0.30 1</ambient><diffuse>0.32 0.34 0.38 1</diffuse></material></visual>
+
+        <!-- Perimeter Steel I-Columns along North & South Walls -->
+        <visual name="col_n1"><pose>-10.0  9.88 4.0 0 0 0</pose><geometry><box><size>0.26 0.26 8.0</size></box></geometry><material><ambient>0.20 0.22 0.26 1</ambient><diffuse>0.28 0.30 0.35 1</diffuse></material></visual>
+        <visual name="col_n2"><pose> -5.0  9.88 4.0 0 0 0</pose><geometry><box><size>0.26 0.26 8.0</size></box></geometry><material><ambient>0.20 0.22 0.26 1</ambient><diffuse>0.28 0.30 0.35 1</diffuse></material></visual>
+        <visual name="col_n3"><pose>  0.0  9.88 4.0 0 0 0</pose><geometry><box><size>0.26 0.26 8.0</size></box></geometry><material><ambient>0.20 0.22 0.26 1</ambient><diffuse>0.28 0.30 0.35 1</diffuse></material></visual>
+        <visual name="col_n4"><pose>  5.0  9.88 4.0 0 0 0</pose><geometry><box><size>0.26 0.26 8.0</size></box></geometry><material><ambient>0.20 0.22 0.26 1</ambient><diffuse>0.28 0.30 0.35 1</diffuse></material></visual>
+        <visual name="col_n5"><pose> 10.0  9.88 4.0 0 0 0</pose><geometry><box><size>0.26 0.26 8.0</size></box></geometry><material><ambient>0.20 0.22 0.26 1</ambient><diffuse>0.28 0.30 0.35 1</diffuse></material></visual>
+        <visual name="col_s1"><pose>-10.0 -9.88 4.0 0 0 0</pose><geometry><box><size>0.26 0.26 8.0</size></box></geometry><material><ambient>0.20 0.22 0.26 1</ambient><diffuse>0.28 0.30 0.35 1</diffuse></material></visual>
+        <visual name="col_s2"><pose> -5.0 -9.88 4.0 0 0 0</pose><geometry><box><size>0.26 0.26 8.0</size></box></geometry><material><ambient>0.20 0.22 0.26 1</ambient><diffuse>0.28 0.30 0.35 1</diffuse></material></visual>
+        <visual name="col_s3"><pose>  0.0 -9.88 4.0 0 0 0</pose><geometry><box><size>0.26 0.26 8.0</size></box></geometry><material><ambient>0.20 0.22 0.26 1</ambient><diffuse>0.28 0.30 0.35 1</diffuse></material></visual>
+        <visual name="col_s4"><pose>  5.0 -9.88 4.0 0 0 0</pose><geometry><box><size>0.26 0.26 8.0</size></box></geometry><material><ambient>0.20 0.22 0.26 1</ambient><diffuse>0.28 0.30 0.35 1</diffuse></material></visual>
+        <visual name="col_s5"><pose> 10.0 -9.88 4.0 0 0 0</pose><geometry><box><size>0.26 0.26 8.0</size></box></geometry><material><ambient>0.20 0.22 0.26 1</ambient><diffuse>0.28 0.30 0.35 1</diffuse></material></visual>
+
+        <!-- Glowing Industrial LED High-Bay Ceiling Fixtures (3x5 array) -->
+        <visual name="fix_wn"><pose>-9.0  5.0 7.12 0 0 0</pose><geometry><box><size>1.4 0.34 0.08</size></box></geometry><material><ambient>0.9 0.94 1 1</ambient><diffuse>0.98 0.99 1 1</diffuse><emissive>0.92 0.95 1.0 1</emissive></material></visual>
+        <visual name="fix_wc"><pose>-9.0  0.0 7.12 0 0 0</pose><geometry><box><size>1.4 0.34 0.08</size></box></geometry><material><ambient>0.9 0.94 1 1</ambient><diffuse>0.98 0.99 1 1</diffuse><emissive>0.92 0.95 1.0 1</emissive></material></visual>
+        <visual name="fix_ws"><pose>-9.0 -5.0 7.12 0 0 0</pose><geometry><box><size>1.4 0.34 0.08</size></box></geometry><material><ambient>0.9 0.94 1 1</ambient><diffuse>0.98 0.99 1 1</diffuse><emissive>0.92 0.95 1.0 1</emissive></material></visual>
+        <visual name="fix_cn"><pose> 0.0  5.0 7.12 0 0 0</pose><geometry><box><size>1.4 0.34 0.08</size></box></geometry><material><ambient>0.9 0.94 1 1</ambient><diffuse>0.98 0.99 1 1</diffuse><emissive>0.92 0.95 1.0 1</emissive></material></visual>
+        <visual name="fix_cc"><pose> 0.0  0.0 7.12 0 0 0</pose><geometry><box><size>1.4 0.34 0.08</size></box></geometry><material><ambient>0.9 0.94 1 1</ambient><diffuse>0.98 0.99 1 1</diffuse><emissive>0.92 0.95 1.0 1</emissive></material></visual>
+        <visual name="fix_cs"><pose> 0.0 -5.0 7.12 0 0 0</pose><geometry><box><size>1.4 0.34 0.08</size></box></geometry><material><ambient>0.9 0.94 1 1</ambient><diffuse>0.98 0.99 1 1</diffuse><emissive>0.92 0.95 1.0 1</emissive></material></visual>
+        <visual name="fix_en"><pose> 9.0  5.0 7.12 0 0 0</pose><geometry><box><size>1.4 0.34 0.08</size></box></geometry><material><ambient>0.9 0.94 1 1</ambient><diffuse>0.98 0.99 1 1</diffuse><emissive>0.92 0.95 1.0 1</emissive></material></visual>
+        <visual name="fix_ec"><pose> 9.0  0.0 7.12 0 0 0</pose><geometry><box><size>1.4 0.34 0.08</size></box></geometry><material><ambient>0.9 0.94 1 1</ambient><diffuse>0.98 0.99 1 1</diffuse><emissive>0.92 0.95 1.0 1</emissive></material></visual>
+        <visual name="fix_es"><pose> 9.0 -5.0 7.12 0 0 0</pose><geometry><box><size>1.4 0.34 0.08</size></box></geometry><material><ambient>0.9 0.94 1 1</ambient><diffuse>0.98 0.99 1 1</diffuse><emissive>0.92 0.95 1.0 1</emissive></material></visual>
+      </link>
+    </model>
+
+    <!-- ================================================================== -->
+    <!-- 3. OFFICE AREA & MEZZANINE LEVEL (North Wall — matching Image 2!)  -->
+    <!-- ================================================================== -->
+    <model name="office_mezzanine">
+      <static>true</static>
+      <link name="office">
+        <collision name="col_office"><pose>2.4 8.65 3.1 0 0 0</pose><geometry><box><size>9.2 2.7 6.2</size></box></geometry></collision>
+        <visual name="gf_wall"><pose>2.4 8.65 1.55 0 0 0</pose><geometry><box><size>9.2 2.65 3.10</size></box></geometry><material><ambient>0.74 0.76 0.78 1</ambient><diffuse>0.84 0.86 0.88 1</diffuse></material></visual>
+        <visual name="mez_slab"><pose>2.4 8.55 3.20 0 0 0</pose><geometry><box><size>9.4 2.90 0.22</size></box></geometry><material><ambient>0.26 0.28 0.32 1</ambient><diffuse>0.34 0.36 0.40 1</diffuse></material></visual>
+        <visual name="upper_glass"><pose>2.4 7.36 4.75 0 0 0</pose><geometry><box><size>8.8 0.08 2.40</size></box></geometry><material><ambient>0.22 0.40 0.56 0.75</ambient><diffuse>0.32 0.54 0.74 0.75</diffuse><specular>0.65 0.72 0.80 1</specular></material></visual>
+        <visual name="upper_roof"><pose>2.4 8.65 6.08 0 0 0</pose><geometry><box><size>9.4 2.70 0.22</size></box></geometry><material><ambient>0.26 0.28 0.32 1</ambient><diffuse>0.34 0.36 0.40 1</diffuse></material></visual>
+        <visual name="gf_door"><pose>-0.8 7.31 1.10 0 0 0</pose><geometry><box><size>1.0 0.05 2.20</size></box></geometry><material><ambient>0.06 0.22 0.48 1</ambient><diffuse>0.08 0.30 0.62 1</diffuse></material></visual>
+        <visual name="gf_win_1"><pose>1.8 7.31 1.65 0 0 0</pose><geometry><box><size>2.2 0.04 1.25</size></box></geometry><material><ambient>0.24 0.42 0.58 0.85</ambient><diffuse>0.34 0.56 0.76 0.85</diffuse></material></visual>
+        <visual name="gf_win_2"><pose>4.8 7.31 1.65 0 0 0</pose><geometry><box><size>2.2 0.04 1.25</size></box></geometry><material><ambient>0.24 0.42 0.58 0.85</ambient><diffuse>0.34 0.56 0.76 0.85</diffuse></material></visual>
+        <visual name="rail_mez"><pose>2.4 7.15 4.25 0 0 0</pose><geometry><box><size>9.4 0.06 0.06</size></box></geometry><material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+        <!-- Steel Stairway up to Mezzanine -->
+        <visual name="stairs"><pose>-3.3 8.55 1.60 0 0.72 0</pose><geometry><box><size>4.2 1.05 0.16</size></box></geometry><material><ambient>0.24 0.26 0.30 1</ambient><diffuse>0.32 0.34 0.38 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- ================================================================== -->
+    <!-- 4. SIX HIGH-BAY STORAGE RACK ROWS (Royal Blue + Safety Orange)     -->
+    <!--    3.0 m aisles between rows; 3.5 m+ central main highways         -->
+    <!-- ================================================================== -->
+    <!-- Row RNW1 (North-West inner, 3 bays: x=-9.8, -7.0, -4.2, y=+2.40) -->
+    <include><uri>model://storage_rack</uri><name>rack_rnw1_1</name><pose>-9.8 2.40 0 0 0 0</pose></include>
+    <include><uri>model://storage_rack</uri><name>rack_rnw1_2</name><pose>-7.0 2.40 0 0 0 0</pose></include>
+    <include><uri>model://storage_rack</uri><name>rack_rnw1_3</name><pose>-4.2 2.40 0 0 0 0</pose></include>
+
+    <!-- Row RNW2 (North-West outer, 3 bays: y=+6.50 -> 3.00m aisle!) -->
+    <include><uri>model://storage_rack</uri><name>rack_rnw2_1</name><pose>-9.8 6.50 0 0 0 0</pose></include>
+    <include><uri>model://storage_rack</uri><name>rack_rnw2_2</name><pose>-7.0 6.50 0 0 0 0</pose></include>
+    <include><uri>model://storage_rack</uri><name>rack_rnw2_3</name><pose>-4.2 6.50 0 0 0 0</pose></include>
+
+    <!-- Row RSW1 (South-West inner, 3 bays: y=-2.40) -->
+    <include><uri>model://storage_rack</uri><name>rack_rsw1_1</name><pose>-9.8 -2.40 0 0 0 0</pose></include>
+    <include><uri>model://storage_rack</uri><name>rack_rsw1_2</name><pose>-7.0 -2.40 0 0 0 0</pose></include>
+    <include><uri>model://storage_rack</uri><name>rack_rsw1_3</name><pose>-4.2 -2.40 0 0 0 0</pose></include>
+
+    <!-- Row RSW2 (South-West outer, 3 bays: y=-6.50 -> 3.00m aisle!) -->
+    <include><uri>model://storage_rack</uri><name>rack_rsw2_1</name><pose>-9.8 -6.50 0 0 0 0</pose></include>
+    <include><uri>model://storage_rack</uri><name>rack_rsw2_2</name><pose>-7.0 -6.50 0 0 0 0</pose></include>
+    <include><uri>model://storage_rack</uri><name>rack_rsw2_3</name><pose>-4.2 -6.50 0 0 0 0</pose></include>
+
+    <!-- Row RNE1 (North-East, 2 bays: x=+4.6, +7.4, y=+2.40) -->
+    <include><uri>model://storage_rack</uri><name>rack_rne1_1</name><pose>4.6 2.40 0 0 0 0</pose></include>
+    <include><uri>model://storage_rack</uri><name>rack_rne1_2</name><pose>7.4 2.40 0 0 0 0</pose></include>
+
+    <!-- Row RSE1 (South-East, 2 bays: x=+4.6, +7.4, y=-2.40) -->
+    <include><uri>model://storage_rack</uri><name>rack_rse1_1</name><pose>4.6 -2.40 0 0 0 0</pose></include>
+    <include><uri>model://storage_rack</uri><name>rack_rse1_2</name><pose>7.4 -2.40 0 0 0 0</pose></include>
+
+    <!-- ================================================================== -->
+    <!-- 5. PALLETS & CARDBOARD / COLORED BOXES ON RACK SHELVES             -->
+    <!--    Shelf tops: L0=0.00, L1=1.35, L2=2.70, L3=4.05; Pallet=+0.144   -->
+    <!-- ================================================================== -->
+    <!-- RNW1 populated pallets + boxes -->
+    <include><uri>model://euro_pallet</uri><name>pal_rnw1_1a</name><pose>-10.4 2.40 0.00 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rnw1_1a</name><pose>-10.4 2.40 0.144 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rnw1_1b</name><pose>-9.2 2.40 1.35 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rnw1_1b</name><pose>-9.2 2.40 1.494 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rnw1_1c</name><pose>-10.3 2.40 2.70 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_blue</uri><name>box_rnw1_1c</name><pose>-10.3 2.40 2.844 0 0 0</pose></include>
+
+    <include><uri>model://euro_pallet</uri><name>pal_rnw1_2a</name><pose>-7.6 2.40 0.00 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rnw1_2a</name><pose>-7.6 2.40 0.144 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rnw1_2b</name><pose>-6.4 2.40 1.35 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_orange</uri><name>box_rnw1_2b</name><pose>-6.4 2.40 1.494 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rnw1_2c</name><pose>-7.0 2.40 2.70 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rnw1_2c</name><pose>-7.0 2.40 2.844 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rnw1_2d</name><pose>-6.4 2.40 4.05 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rnw1_2d</name><pose>-6.4 2.40 4.194 0 0 0</pose></include>
+
+    <include><uri>model://euro_pallet</uri><name>pal_rnw1_3a</name><pose>-4.2 2.40 0.00 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_blue</uri><name>box_rnw1_3a</name><pose>-4.2 2.40 0.144 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rnw1_3b</name><pose>-4.8 2.40 1.35 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rnw1_3b</name><pose>-4.8 2.40 1.494 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rnw1_3c</name><pose>-3.6 2.40 2.70 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_orange</uri><name>box_rnw1_3c</name><pose>-3.6 2.40 2.844 0 0 0</pose></include>
+
+    <!-- RNW2 populated pallets + boxes -->
+    <include><uri>model://euro_pallet</uri><name>pal_rnw2_1a</name><pose>-9.8 6.50 1.35 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rnw2_1a</name><pose>-9.8 6.50 1.494 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rnw2_2a</name><pose>-7.0 6.50 0.00 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_orange</uri><name>box_rnw2_2a</name><pose>-7.0 6.50 0.144 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rnw2_2b</name><pose>-7.6 6.50 2.70 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rnw2_2b</name><pose>-7.6 6.50 2.844 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rnw2_3a</name><pose>-4.2 6.50 1.35 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_blue</uri><name>box_rnw2_3a</name><pose>-4.2 6.50 1.494 0 0 0</pose></include>
+
+    <!-- RSW1 populated pallets + boxes -->
+    <include><uri>model://euro_pallet</uri><name>pal_rsw1_1a</name><pose>-9.8 -2.40 0.00 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rsw1_1a</name><pose>-9.8 -2.40 0.144 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rsw1_1b</name><pose>-10.4 -2.40 1.35 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_orange</uri><name>box_rsw1_1b</name><pose>-10.4 -2.40 1.494 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rsw1_2a</name><pose>-7.0 -2.40 1.35 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rsw1_2a</name><pose>-7.0 -2.40 1.494 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rsw1_2b</name><pose>-6.4 -2.40 2.70 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_blue</uri><name>box_rsw1_2b</name><pose>-6.4 -2.40 2.844 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rsw1_3a</name><pose>-4.2 -2.40 0.00 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rsw1_3a</name><pose>-4.2 -2.40 0.144 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rsw1_3b</name><pose>-4.2 -2.40 2.70 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rsw1_3b</name><pose>-4.2 -2.40 2.844 0 0 0</pose></include>
+
+    <!-- RSW2 populated pallets + boxes -->
+    <include><uri>model://euro_pallet</uri><name>pal_rsw2_1a</name><pose>-9.8 -6.50 1.35 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_blue</uri><name>box_rsw2_1a</name><pose>-9.8 -6.50 1.494 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rsw2_2a</name><pose>-7.0 -6.50 0.00 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rsw2_2a</name><pose>-7.0 -6.50 0.144 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rsw2_3a</name><pose>-4.2 -6.50 2.70 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_orange</uri><name>box_rsw2_3a</name><pose>-4.2 -6.50 2.844 0 0 0</pose></include>
+
+    <!-- RNE1 populated pallets + boxes (Pickup Zone rack!) -->
+    <include><uri>model://euro_pallet</uri><name>pal_rne1_1a</name><pose>4.0 2.40 1.35 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rne1_1a</name><pose>4.0 2.40 1.494 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rne1_1b</name><pose>5.2 2.40 1.35 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rne1_1b</name><pose>5.2 2.40 1.494 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rne1_1c</name><pose>4.6 2.40 2.70 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_orange</uri><name>box_rne1_1c</name><pose>4.6 2.40 2.844 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rne1_2a</name><pose>7.4 2.40 0.00 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_blue</uri><name>box_rne1_2a</name><pose>7.4 2.40 0.144 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rne1_2b</name><pose>7.4 2.40 1.35 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rne1_2b</name><pose>7.4 2.40 1.494 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rne1_2c</name><pose>6.8 2.40 2.70 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rne1_2c</name><pose>6.8 2.40 2.844 0 0 0</pose></include>
+
+    <!-- RSE1 populated pallets + boxes -->
+    <include><uri>model://euro_pallet</uri><name>pal_rse1_1a</name><pose>4.6 -2.40 0.00 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rse1_1a</name><pose>4.6 -2.40 0.144 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rse1_1b</name><pose>4.0 -2.40 1.35 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_orange</uri><name>box_rse1_1b</name><pose>4.0 -2.40 1.494 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rse1_2a</name><pose>7.4 -2.40 1.35 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_rse1_2a</name><pose>7.4 -2.40 1.494 0 0 0</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_rse1_2b</name><pose>7.4 -2.40 2.70 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_blue</uri><name>box_rse1_2b</name><pose>7.4 -2.40 2.844 0 0 0</pose></include>
+
+    <!-- Inbound Receiving Staged Pallets (West wall x=-13.4) -->
+    <include><uri>model://euro_pallet</uri><name>pal_recv_1</name><pose>-13.4 -3.6 0.00 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_brown</uri><name>box_recv_1</name><pose>-13.4 -3.6 0.144 0 0 0.08</pose></include>
+    <include><uri>model://euro_pallet</uri><name>pal_recv_2</name><pose>-13.4  3.6 0.00 0 0 0</pose></include>
+    <include><uri>model://cardboard_box_orange</uri><name>box_recv_2</name><pose>-13.4  3.6 0.144 0 0 -0.05</pose></include>
+
+    <!-- ================================================================== -->
+    <!-- 6. PACKAGING & FULFILLMENT CONVEYOR ZONE (South-East, Image 2!)    -->
+    <!-- ================================================================== -->
+    <include><uri>model://conveyor_line</uri><name>conveyor_1</name><pose>6.6 -6.2 0 0 0 0</pose></include>
+    <include><uri>model://conveyor_line</uri><name>conveyor_2</name><pose>6.6 -8.0 0 0 0 0</pose></include>
+
+    <!-- ================================================================== -->
+    <!-- 7. HOME CHARGING DOCK, PICKUP STATION & FRONT DELIVERY PLATFORM    -->
+    <!-- ================================================================== -->
+    <!-- AGV Home Charging Pedestal (behind AGV home pose x=0, y=-6.8) -->
+    <include><uri>model://agv_charging_dock</uri><name>agv_charging_dock</name><pose>0.0 -8.35 0 0 0 0</pose></include>
+
+    <!-- Designated Pickup Station (in front of Rack RNE1, top z=0.400 m) -->
+    <!-- Front face y = 1.40; box sits centered at (5.20, 1.48, z=0.400)   -->
+    <include><uri>model://pickup_station</uri><name>pickup_station</name><pose>5.20 1.62 0 0 0 0</pose></include>
+
+    <!-- Front Delivery Platform (inside East Front Shutter, top z=0.400 m) -->
+    <!-- Front face y = 0.91; drop pad centered at (11.90, 1.05, z=0.400)   -->
+    <include><uri>model://delivery_platform</uri><name>delivery_platform</name><pose>11.90 1.36 0 0 0 0</pose></include>
+
+    <!-- ================================================================== -->
+    <!-- 8. AGV-EB300 MOBILE MANIPULATOR (Orange/Black AGV + White 6-DOF)   -->
+    <!--    Home/Source Pose: (0.0, -6.8, 0.0, yaw=+90 deg facing North)    -->
+    <!--    Destination: Front Delivery Zone (10.5, 0.0)                    -->
+    <!-- ================================================================== -->
+    <include>
+      <uri>model://agv_eb300</uri>
+      <name>agv_eb300</name>
+      <pose>0.0 -6.8 0.0 0 0 1.5707963</pose>
+      <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+        <publish_link_pose>false</publish_link_pose>
+        <publish_model_pose>true</publish_model_pose>
+        <use_pose_vector_msg>false</use_pose_vector_msg>
+        <update_frequency>20</update_frequency>
+      </plugin>
+    </include>
+  </world>
+</sdf>

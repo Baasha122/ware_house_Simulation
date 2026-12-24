@@ -1,0 +1,135 @@
+[0.373s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--symlink-install']
+[0.373s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=True, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=6, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x789bb9372ff0>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x789bb9372c00>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x789bb9372c00>>)
+[0.457s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.457s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.458s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.459s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.459s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.460s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.461s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws'
+[0.463s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.464s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.464s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.465s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.466s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.467s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.467s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.467s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.468s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.519s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.520s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.521s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.521s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.522s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.525s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.526s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.527s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.530s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.530s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.532s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.536s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.536s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.537s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.540s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.540s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.541s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.543s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.543s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.544s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.545s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.546s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.546s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.549s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.549s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.550s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.551s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.552s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.556s] Level 1:colcon.colcon_core.package_identification:_identify(src/warehouse_agv_pkg) by extensions ['ignore', 'ignore_ament_install']
+[0.557s] Level 1:colcon.colcon_core.package_identification:_identify(src/warehouse_agv_pkg) by extension 'ignore'
+[0.558s] Level 1:colcon.colcon_core.package_identification:_identify(src/warehouse_agv_pkg) by extension 'ignore_ament_install'
+[0.561s] Level 1:colcon.colcon_core.package_identification:_identify(src/warehouse_agv_pkg) by extensions ['colcon_pkg']
+[0.561s] Level 1:colcon.colcon_core.package_identification:_identify(src/warehouse_agv_pkg) by extension 'colcon_pkg'
+[0.562s] Level 1:colcon.colcon_core.package_identification:_identify(src/warehouse_agv_pkg) by extensions ['colcon_meta']
+[0.563s] Level 1:colcon.colcon_core.package_identification:_identify(src/warehouse_agv_pkg) by extension 'colcon_meta'
+[0.565s] Level 1:colcon.colcon_core.package_identification:_identify(src/warehouse_agv_pkg) by extensions ['ros']
+[0.565s] Level 1:colcon.colcon_core.package_identification:_identify(src/warehouse_agv_pkg) by extension 'ros'
+[0.580s] DEBUG:colcon.colcon_core.package_identification:Package 'src/warehouse_agv_pkg' with type 'ros.ament_python' and name 'warehouse_agv_pkg'
+[0.580s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.581s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.581s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.582s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.582s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.653s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.654s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.685s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 1 installed packages in /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install
+[0.687s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 328 installed packages in /opt/ros/jazzy
+[0.688s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.749s] Level 5:colcon.colcon_core.verb:set package 'warehouse_agv_pkg' build argument 'cmake_args' from command line to 'None'
+[0.750s] Level 5:colcon.colcon_core.verb:set package 'warehouse_agv_pkg' build argument 'cmake_target' from command line to 'None'
+[0.750s] Level 5:colcon.colcon_core.verb:set package 'warehouse_agv_pkg' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.751s] Level 5:colcon.colcon_core.verb:set package 'warehouse_agv_pkg' build argument 'cmake_clean_cache' from command line to 'False'
+[0.751s] Level 5:colcon.colcon_core.verb:set package 'warehouse_agv_pkg' build argument 'cmake_clean_first' from command line to 'False'
+[0.752s] Level 5:colcon.colcon_core.verb:set package 'warehouse_agv_pkg' build argument 'cmake_force_configure' from command line to 'False'
+[0.753s] Level 5:colcon.colcon_core.verb:set package 'warehouse_agv_pkg' build argument 'ament_cmake_args' from command line to 'None'
+[0.753s] Level 5:colcon.colcon_core.verb:set package 'warehouse_agv_pkg' build argument 'catkin_cmake_args' from command line to 'None'
+[0.754s] Level 5:colcon.colcon_core.verb:set package 'warehouse_agv_pkg' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.754s] DEBUG:colcon.colcon_core.verb:Building package 'warehouse_agv_pkg' with the following arguments: {'ament_cmake_args': None, 'build_base': '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg', 'merge_install': False, 'path': '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/src/warehouse_agv_pkg', 'symlink_install': True, 'test_result_base': None}
+[0.755s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.756s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.757s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/src/warehouse_agv_pkg' with build type 'ament_python'
+[0.758s] Level 1:colcon.colcon_core.shell:create_environment_hook('warehouse_agv_pkg', 'ament_prefix_path')
+[0.769s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.770s] INFO:colcon.colcon_core.shell:Creating environment hook '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg/hook/ament_prefix_path.ps1'
+[0.784s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg/hook/ament_prefix_path.dsv'
+[0.798s] INFO:colcon.colcon_core.shell:Creating environment hook '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg/hook/ament_prefix_path.sh'
+[0.811s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.811s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.445s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/src/warehouse_agv_pkg'
+[1.446s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.447s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.996s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: build_clib, easy_install, clean, build_py, build_ext, build, setopt, install, extract_messages, develop, saveopts, install_lib, alias, sdist, register, bdist, upload, update_catalog, test, check, bdist_egg, build_scripts, install_headers, rotate, bdist_rpm, dist_info, install_egg_info, bdist_dumb, egg_info, compile_catalog, init_catalog, install_data, upload_docs, editable_wheel, symlink_data, bdist_wheel, install_scripts
+[3.950s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools 'develop' options: --quiet, --user, --upgrade, --always-copy, --no-find-links, --record, --exclude-scripts, --verbose, --install-dir, --no-deps, --always-unzip, --multi-version, --optimize, --force-installation-into-system-dir, --uninstall, --editable, --find-links, --version, --site-dirs, --allow-hosts, --help, --build-directory, --install-layout, --prefix, --local-snapshots-ok, --index-url, --zip-ok, --no-user-cfg, --dry-run, --egg-path, --script-dir
+[4.048s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg': PYTHONPATH=/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/build --no-deps symlink_data
+[5.742s] Level 1:colcon.colcon_core.shell:create_environment_hook('warehouse_agv_pkg', 'pythonpath_develop')
+[5.743s] INFO:colcon.colcon_core.shell:Creating environment hook '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/share/warehouse_agv_pkg/hook/pythonpath_develop.ps1'
+[5.744s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg' returned '0': PYTHONPATH=/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/build --no-deps symlink_data
+[5.756s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/share/warehouse_agv_pkg/hook/pythonpath_develop.dsv'
+[5.768s] INFO:colcon.colcon_core.shell:Creating environment hook '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/share/warehouse_agv_pkg/hook/pythonpath_develop.sh'
+[5.790s] Level 1:colcon.colcon_core.environment:checking '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg' for CMake module files
+[5.839s] Level 1:colcon.colcon_core.environment:checking '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg' for CMake config files
+[5.918s] Level 1:colcon.colcon_core.environment:checking '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib'
+[5.923s] Level 1:colcon.colcon_core.environment:checking '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/bin'
+[5.924s] Level 1:colcon.colcon_core.environment:checking '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/pkgconfig/warehouse_agv_pkg.pc'
+[5.926s] Level 1:colcon.colcon_core.environment:checking '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/python3.12/site-packages'
+[5.928s] Level 1:colcon.colcon_core.shell:create_environment_hook('warehouse_agv_pkg', 'pythonpath')
+[5.929s] INFO:colcon.colcon_core.shell:Creating environment hook '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg/hook/pythonpath.ps1'
+[5.941s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg/hook/pythonpath.dsv'
+[5.953s] INFO:colcon.colcon_core.shell:Creating environment hook '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg/hook/pythonpath.sh'
+[5.966s] Level 1:colcon.colcon_core.environment:checking '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/bin'
+[5.968s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(warehouse_agv_pkg)
+[5.968s] INFO:colcon.colcon_core.shell:Creating package script '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg/package.ps1'
+[5.980s] INFO:colcon.colcon_core.shell:Creating package descriptor '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg/package.dsv'
+[5.992s] INFO:colcon.colcon_core.shell:Creating package script '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg/package.sh'
+[6.005s] INFO:colcon.colcon_core.shell:Creating package script '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg/package.bash'
+[6.016s] INFO:colcon.colcon_core.shell:Creating package script '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg/package.zsh'
+[6.028s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/colcon-core/packages/warehouse_agv_pkg)
+[6.037s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[6.038s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[6.038s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[6.039s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[6.090s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.notify_send': Could not find 'notify-send'
+[6.090s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[6.091s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[6.092s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[6.094s] DEBUG:colcon.colcon_notification.desktop_notification.notify2:Failed to initialize notify2: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+[6.095s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[6.096s] INFO:colcon.colcon_core.shell:Creating prefix script '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/local_setup.ps1'
+[6.102s] INFO:colcon.colcon_core.shell:Creating prefix util module '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/_local_setup_util_ps1.py'
+[6.109s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/setup.ps1'
+[6.122s] INFO:colcon.colcon_core.shell:Creating prefix script '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/local_setup.sh'
+[6.127s] INFO:colcon.colcon_core.shell:Creating prefix util module '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/_local_setup_util_sh.py'
+[6.133s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/setup.sh'
+[6.145s] INFO:colcon.colcon_core.shell:Creating prefix script '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/local_setup.bash'
+[6.150s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/setup.bash'
+[6.163s] INFO:colcon.colcon_core.shell:Creating prefix script '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/local_setup.zsh'
+[6.169s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/setup.zsh'

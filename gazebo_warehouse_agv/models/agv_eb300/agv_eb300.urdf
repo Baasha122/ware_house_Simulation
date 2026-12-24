@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<robot name="agv_eb300">
+  <!-- AGV-EB300 Mobile Manipulator URDF for ROS 2 Jazzy robot_state_publisher / RViz2 / Nav2 -->
+  <!-- Reuses exact real CAD STLs of EB300 + EBG-20 (white links + matte-black base/gripper) -->
+  <material name="agv_orange"><color rgba="0.96 0.42 0.04 1"/></material>
+  <material name="agv_black"><color rgba="0.10 0.11 0.13 1"/></material>
+  <material name="agv_cyan"><color rgba="0.16 0.78 1.00 1"/></material>
+  <material name="arm_white"><color rgba="0.94 0.95 0.97 1"/></material>
+  <material name="arm_dark"><color rgba="0.13 0.14 0.17 1"/></material>
+
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_to_chassis" type="fixed">
+    <parent link="base_footprint"/><child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <link name="base_link">
+    <visual><origin xyz="0 0 0.155"/><geometry><box size="0.96 0.58 0.21"/></geometry><material name="agv_black"/></visual>
+    <visual><origin xyz="0 0 0.320"/><geometry><box size="0.96 0.59 0.12"/></geometry><material name="agv_orange"/></visual>
+    <visual><origin xyz="0.492 0 0.245"/><geometry><box size="0.012 0.46 0.022"/></geometry><material name="agv_cyan"/></visual>
+    <collision><origin xyz="0 0 0.22"/><geometry><box size="0.96 0.58 0.32"/></geometry></collision>
+    <inertial><mass value="48.0"/><origin xyz="0.02 0 0.16"/><inertia ixx="1.85" iyy="4.20" izz="5.10" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/><child link="left_wheel"/>
+    <origin xyz="0 0.255 0.085" rpy="-1.5707963 0 0"/><axis xyz="0 0 1"/>
+  </joint>
+  <link name="left_wheel">
+    <visual><geometry><cylinder radius="0.085" length="0.055"/></geometry><material name="agv_black"/></visual>
+    <collision><geometry><cylinder radius="0.085" length="0.055"/></geometry></collision>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/><child link="right_wheel"/>
+    <origin xyz="0 -0.255 0.085" rpy="-1.5707963 0 0"/><axis xyz="0 0 1"/>
+  </joint>
+  <link name="right_wheel">
+    <visual><geometry><cylinder radius="0.085" length="0.055"/></geometry><material name="agv_black"/></visual>
+    <collision><geometry><cylinder radius="0.085" length="0.055"/></geometry></collision>
+  </link>
+
+  <!-- Sensors (camera + IMU; LiDAR removed for pure line-following) -->
+
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/><child link="camera_link"/>
+    <origin xyz="0.505 0 0.315" rpy="0 0 0"/>
+  </joint>
+  <link name="camera_link"/>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/><child link="imu_link"/>
+    <origin xyz="0 0 0.18" rpy="0 0 0"/>
+  </joint>
+  <link name="imu_link"/>
+
+  <!-- EB300 6-DOF Arm mounted at (-0.140, 0.000, +0.380) -->
+  <joint name="arm_mount_fixed" type="fixed">
+    <parent link="base_link"/><child link="link0_base"/>
+    <origin xyz="-0.140 0 0.380" rpy="0 0 0"/>
+  </joint>
+  <link name="link0_base">
+    <visual><geometry><mesh filename="meshes/link0_base.stl"/></geometry><material name="arm_dark"/></visual>
+  </link>
+  <joint name="j1_base_yaw" type="revolute">
+    <parent link="link0_base"/><child link="link1_j1"/><origin xyz="0 0 0.038"/><axis xyz="0 0 1"/>
+    <limit lower="-4.0" upper="4.0" effort="25" velocity="1.8"/>
+  </joint>
+  <link name="link1_j1"><visual><geometry><mesh filename="meshes/link1_j1.stl"/></geometry><material name="arm_white"/></visual></link>
+  <joint name="j2_shoulder_pitch" type="revolute">
+    <parent link="link1_j1"/><child link="link2_j2"/><origin xyz="-0.0645 0 0.057"/><axis xyz="1 0 0"/>
+    <limit lower="-2.0" upper="2.0" effort="45" velocity="1.4"/>
+  </joint>
+  <link name="link2_j2"><visual><geometry><mesh filename="meshes/link2_j2.stl"/></geometry><material name="arm_white"/></visual></link>
+  <joint name="j3_elbow_pitch" type="revolute">
+    <parent link="link2_j2"/><child link="link3_j3"/><origin xyz="0 0 0.348"/><axis xyz="1 0 0"/>
+    <limit lower="-2.35" upper="2.35" effort="30" velocity="1.6"/>
+  </joint>
+  <link name="link3_j3"><visual><geometry><mesh filename="meshes/link3_j3.stl"/></geometry><material name="arm_white"/></visual></link>
+  <joint name="j4_wrist1_roll" type="revolute">
+    <parent link="link3_j3"/><child link="link4_j4"/><origin xyz="0.0416 0.0001 0.057"/><axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="15" velocity="2.0"/>
+  </joint>
+  <link name="link4_j4"><visual><geometry><mesh filename="meshes/link4_j4.stl"/></geometry><material name="arm_white"/></visual></link>
+  <joint name="j5_wrist2_pitch" type="revolute">
+    <parent link="link4_j4"/><child link="link5_j5"/><origin xyz="-0.0536 -0.0001 0.261"/><axis xyz="1 0 0"/>
+    <limit lower="-2.3" upper="2.3" effort="15" velocity="2.0"/>
+  </joint>
+  <link name="link5_j5"><visual><geometry><mesh filename="meshes/link5_j5.stl"/></geometry><material name="arm_white"/></visual></link>
+  <joint name="j6_wrist3_roll" type="revolute">
+    <parent link="link5_j5"/><child link="link6_j6"/><origin xyz="-0.0455 0 0.053"/><axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="8" velocity="2.4"/>
+  </joint>
+  <link name="link6_j6"><visual><geometry><mesh filename="meshes/link6_j6.stl"/></geometry><material name="arm_dark"/></visual></link>
+  <joint name="gripper_left_joint" type="prismatic">
+    <parent link="link6_j6"/><child link="finger_left"/><origin xyz="0 0 0"/><axis xyz="1 0 0"/>
+    <limit lower="0.0" upper="0.024" effort="25" velocity="0.08"/>
+  </joint>
+  <link name="finger_left"><visual><geometry><mesh filename="meshes/finger_left.stl"/></geometry><material name="arm_dark"/></visual></link>
+  <joint name="gripper_right_joint" type="prismatic">
+    <parent link="link6_j6"/><child link="finger_right"/><origin xyz="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="0.0" upper="0.024" effort="25" velocity="0.08"/>
+  </joint>
+  <link name="finger_right"><visual><geometry><mesh filename="meshes/finger_right.stl"/></geometry><material name="arm_dark"/></visual></link>
+</robot>

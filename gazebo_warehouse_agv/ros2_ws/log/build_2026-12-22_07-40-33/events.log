@@ -1,0 +1,71 @@
+[0.000000] (-) TimerEvent: {}
+[0.000826] (warehouse_agv_pkg) JobQueued: {'identifier': 'warehouse_agv_pkg', 'dependencies': OrderedDict()}
+[0.001469] (warehouse_agv_pkg) JobStarted: {'identifier': 'warehouse_agv_pkg'}
+[0.098313] (-) TimerEvent: {}
+[0.199186] (-) TimerEvent: {}
+[0.300216] (-) TimerEvent: {}
+[0.401359] (-) TimerEvent: {}
+[0.502236] (-) TimerEvent: {}
+[0.603344] (-) TimerEvent: {}
+[0.704850] (-) TimerEvent: {}
+[0.805629] (-) TimerEvent: {}
+[0.906414] (-) TimerEvent: {}
+[1.007478] (-) TimerEvent: {}
+[1.108548] (-) TimerEvent: {}
+[1.209469] (-) TimerEvent: {}
+[1.310241] (-) TimerEvent: {}
+[1.411365] (-) TimerEvent: {}
+[1.513812] (-) TimerEvent: {}
+[1.614834] (-) TimerEvent: {}
+[1.715764] (-) TimerEvent: {}
+[1.816714] (-) TimerEvent: {}
+[1.917696] (-) TimerEvent: {}
+[2.018581] (-) TimerEvent: {}
+[2.119545] (-) TimerEvent: {}
+[2.220736] (-) TimerEvent: {}
+[2.321572] (-) TimerEvent: {}
+[2.422369] (-) TimerEvent: {}
+[2.523177] (-) TimerEvent: {}
+[2.624032] (-) TimerEvent: {}
+[2.724827] (-) TimerEvent: {}
+[2.825635] (-) TimerEvent: {}
+[2.926331] (-) TimerEvent: {}
+[3.027090] (-) TimerEvent: {}
+[3.089664] (warehouse_agv_pkg) Command: {'cmd': ['/usr/bin/python3', '-W', 'ignore:setup.py install is deprecated', '-W', 'ignore:easy_install command is deprecated', 'setup.py', 'develop', '--editable', '--build-directory', '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/build', '--no-deps', 'symlink_data'], 'cwd': '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg', 'env': OrderedDict({'LESSOPEN': '| /usr/bin/lesspipe %s', 'GZ_SIM_RESOURCE_PATH': '/opt/ros/jazzy/share', 'USER': 'dhanu', 'GZ_CONFIG_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/share/gz:/opt/ros/jazzy/opt/sdformat_vendor/share/gz:/opt/ros/jazzy/opt/gz_gui_vendor/share/gz:/opt/ros/jazzy/opt/gz_transport_vendor/share/gz:/opt/ros/jazzy/opt/gz_rendering_vendor/share/gz:/opt/ros/jazzy/opt/gz_plugin_vendor/share/gz:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/share/gz:/opt/ros/jazzy/opt/gz_msgs_vendor/share/gz:/opt/ros/jazzy/opt/gz_common_vendor/share/gz', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/lib:/opt/ros/jazzy/opt/gz_sensors_vendor/lib:/opt/ros/jazzy/opt/gz_physics_vendor/lib:/opt/ros/jazzy/opt/sdformat_vendor/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_gui_vendor/lib:/opt/ros/jazzy/opt/gz_transport_vendor/lib:/opt/ros/jazzy/opt/gz_rendering_vendor/lib:/opt/ros/jazzy/opt/gz_plugin_vendor/lib:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/lib:/opt/ros/jazzy/opt/gz_msgs_vendor/lib:/opt/ros/jazzy/opt/gz_common_vendor/lib:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_tools_vendor/lib:/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib:/opt/ros/jazzy/opt/gz_dartsim_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/dhanu', 'OLDPWD': '/mnt/c/Users/dhanu', 'ROS_PYTHON_VERSION': '3', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'WSL_DISTRO_NAME': 'Ubuntu-24.04', 'WAYLAND_DISPLAY': 'wayland-0', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'dhanu', 'NAME': 'PeaceHaven', 'WSL_INTEROP': '/run/WSL/2126_interop', 'PULSE_SERVER': 'unix:/mnt/wslg/PulseServer', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'TERM': 'xterm-256color', 'PATH': '/opt/ros/jazzy/opt/gz_msgs_vendor/bin:/opt/ros/jazzy/opt/gz_tools_vendor/bin:/opt/ros/jazzy/opt/gz_ogre_next_vendor/bin:/opt/ros/jazzy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files (x86)/NVIDIA Corporation/PhysX/Common:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/:/mnt/c/WINDOWS/System32/OpenSSH/:/mnt/c/Program Files/WSL/:/mnt/c/Program Files (x86)/Windows Kits/8.1/Windows Performance Toolkit/:/mnt/c/Program Files/Tailscale/:/mnt/c/Users/dhanu/AppData/Local/Programs/Python/Python312/Scripts/:/mnt/c/Users/dhanu/AppData/Local/Programs/Python/Python312/:/mnt/c/Users/dhanu/AppData/Local/Programs/Python/Launcher/:/mnt/c/Users/dhanu/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/dhanu/AppData/Local/pixi/bin/:/mnt/c/Users/dhanu/.pixi/bin:/mnt/c/Users/dhanu/AppData/Local/Programs/Antigravity IDE/bin:/snap/bin', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':0', 'LANG': 'C.UTF-8', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:', 'AMENT_PREFIX_PATH': '/opt/ros/jazzy', 'SHELL': '/bin/bash', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'PWD': '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg', 'XDG_DATA_DIRS': '/usr/local/share:/usr/share:/var/lib/snapd/desktop', 'PYTHONPATH': '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages', 'COLCON': '1', 'WSL2_GUI_APPS_ENABLED': '1', 'HOSTTYPE': 'x86_64', 'CMAKE_PREFIX_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor', 'WSLENV': ''}), 'shell': False}
+[3.127214] (-) TimerEvent: {}
+[3.228021] (-) TimerEvent: {}
+[3.328811] (-) TimerEvent: {}
+[3.429569] (-) TimerEvent: {}
+[3.530336] (-) TimerEvent: {}
+[3.631075] (-) TimerEvent: {}
+[3.732136] (-) TimerEvent: {}
+[3.833617] (-) TimerEvent: {}
+[3.934357] (-) TimerEvent: {}
+[3.942854] (warehouse_agv_pkg) StdoutLine: {'line': b'running develop\n'}
+[4.034490] (-) TimerEvent: {}
+[4.135255] (-) TimerEvent: {}
+[4.236111] (-) TimerEvent: {}
+[4.336831] (-) TimerEvent: {}
+[4.338914] (warehouse_agv_pkg) StdoutLine: {'line': b'running egg_info\n'}
+[4.362481] (warehouse_agv_pkg) StdoutLine: {'line': b'writing warehouse_agv_pkg.egg-info/PKG-INFO\n'}
+[4.368732] (warehouse_agv_pkg) StdoutLine: {'line': b'writing dependency_links to warehouse_agv_pkg.egg-info/dependency_links.txt\n'}
+[4.372580] (warehouse_agv_pkg) StdoutLine: {'line': b'writing entry points to warehouse_agv_pkg.egg-info/entry_points.txt\n'}
+[4.376301] (warehouse_agv_pkg) StdoutLine: {'line': b'writing requirements to warehouse_agv_pkg.egg-info/requires.txt\n'}
+[4.379163] (warehouse_agv_pkg) StdoutLine: {'line': b'writing top-level names to warehouse_agv_pkg.egg-info/top_level.txt\n'}
+[4.436926] (-) TimerEvent: {}
+[4.472448] (warehouse_agv_pkg) StdoutLine: {'line': b"reading manifest file 'warehouse_agv_pkg.egg-info/SOURCES.txt'\n"}
+[4.537013] (-) TimerEvent: {}
+[4.537807] (warehouse_agv_pkg) StdoutLine: {'line': b"writing manifest file 'warehouse_agv_pkg.egg-info/SOURCES.txt'\n"}
+[4.572669] (warehouse_agv_pkg) StdoutLine: {'line': b'running build_ext\n'}
+[4.575351] (warehouse_agv_pkg) StdoutLine: {'line': b'Creating /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/python3.12/site-packages/warehouse-agv-pkg.egg-link (link to .)\n'}
+[4.594717] (warehouse_agv_pkg) StdoutLine: {'line': b'Installing warehouse_mission_node script to /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/warehouse_agv_pkg\n'}
+[4.615573] (warehouse_agv_pkg) StdoutLine: {'line': b'\n'}
+[4.617675] (warehouse_agv_pkg) StdoutLine: {'line': b'Installed /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg\n'}
+[4.619577] (warehouse_agv_pkg) StdoutLine: {'line': b'running symlink_data\n'}
+[4.637100] (-) TimerEvent: {}
+[4.724977] (warehouse_agv_pkg) CommandEnded: {'returncode': 0}
+[4.737197] (-) TimerEvent: {}
+[4.838004] (-) TimerEvent: {}
+[4.938606] (-) TimerEvent: {}
+[5.028697] (warehouse_agv_pkg) JobEnded: {'identifier': 'warehouse_agv_pkg', 'rc': 0}
+[5.036494] (-) EventReactorShutdown: {}

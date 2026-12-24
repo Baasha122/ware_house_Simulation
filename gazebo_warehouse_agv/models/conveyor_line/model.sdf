@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="conveyor_line">
+    <static>true</static>
+    <link name="conveyor_link">
+      <collision name="col_belt"><pose>0 0 0.78 0 0 0</pose><geometry><box><size>5.60 0.74 0.14</size></box></geometry></collision>
+      <collision name="col_body"><pose>0 0 0.36 0 0 0</pose><geometry><box><size>5.40 0.66 0.72</size></box></geometry></collision>
+      <!-- Black Rubber Belt Surface (top z = 0.82 m) -->
+      <visual name="belt"><pose>0 0 0.79 0 0 0</pose><geometry><box><size>5.56 0.62 0.06</size></box></geometry>
+        <material><ambient>0.10 0.11 0.13 1</ambient><diffuse>0.14 0.15 0.18 1</diffuse></material></visual>
+      <!-- Brushed Steel Side Rails -->
+      <visual name="rail_f"><pose>0 -0.34 0.79 0 0 0</pose><geometry><box><size>5.60 0.06 0.12</size></box></geometry>
+        <material><ambient>0.58 0.61 0.65 1</ambient><diffuse>0.70 0.73 0.78 1</diffuse><specular>0.55 0.56 0.60 1</specular></material></visual>
+      <visual name="rail_b"><pose>0  0.34 0.79 0 0 0</pose><geometry><box><size>5.60 0.06 0.12</size></box></geometry>
+        <material><ambient>0.58 0.61 0.65 1</ambient><diffuse>0.70 0.73 0.78 1</diffuse><specular>0.55 0.56 0.60 1</specular></material></visual>
+      <!-- Guide Lips (yellow safety guards) -->
+      <visual name="guide_f"><pose>0 -0.35 0.875 0 0 0</pose><geometry><box><size>5.60 0.025 0.05</size></box></geometry>
+        <material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+      <visual name="guide_b"><pose>0  0.35 0.875 0 0 0</pose><geometry><box><size>5.60 0.025 0.05</size></box></geometry>
+        <material><ambient>0.92 0.72 0.04 1</ambient><diffuse>0.98 0.78 0.06 1</diffuse></material></visual>
+      <!-- Steel Support Leg Pairs -->
+      <visual name="leg1_f"><pose>-2.4 -0.31 0.365 0 0 0</pose><geometry><box><size>0.06 0.06 0.73</size></box></geometry><material><ambient>0.08 0.22 0.48 1</ambient><diffuse>0.10 0.28 0.58 1</diffuse></material></visual>
+      <visual name="leg1_b"><pose>-2.4  0.31 0.365 0 0 0</pose><geometry><box><size>0.06 0.06 0.73</size></box></geometry><material><ambient>0.08 0.22 0.48 1</ambient><diffuse>0.10 0.28 0.58 1</diffuse></material></visual>
+      <visual name="leg2_f"><pose>-0.8 -0.31 0.365 0 0 0</pose><geometry><box><size>0.06 0.06 0.73</size></box></geometry><material><ambient>0.08 0.22 0.48 1</ambient><diffuse>0.10 0.28 0.58 1</diffuse></material></visual>
+      <visual name="leg2_b"><pose>-0.8  0.31 0.365 0 0 0</pose><geometry><box><size>0.06 0.06 0.73</size></box></geometry><material><ambient>0.08 0.22 0.48 1</ambient><diffuse>0.10 0.28 0.58 1</diffuse></material></visual>
+      <visual name="leg3_f"><pose> 0.8 -0.31 0.365 0 0 0</pose><geometry><box><size>0.06 0.06 0.73</size></box></geometry><material><ambient>0.08 0.22 0.48 1</ambient><diffuse>0.10 0.28 0.58 1</diffuse></material></visual>
+      <visual name="leg3_b"><pose> 0.8  0.31 0.365 0 0 0</pose><geometry><box><size>0.06 0.06 0.73</size></box></geometry><material><ambient>0.08 0.22 0.48 1</ambient><diffuse>0.10 0.28 0.58 1</diffuse></material></visual>
+      <visual name="leg4_f"><pose> 2.4 -0.31 0.365 0 0 0</pose><geometry><box><size>0.06 0.06 0.73</size></box></geometry><material><ambient>0.08 0.22 0.48 1</ambient><diffuse>0.10 0.28 0.58 1</diffuse></material></visual>
+      <visual name="leg4_b"><pose> 2.4  0.31 0.365 0 0 0</pose><geometry><box><size>0.06 0.06 0.73</size></box></geometry><material><ambient>0.08 0.22 0.48 1</ambient><diffuse>0.10 0.28 0.58 1</diffuse></material></visual>
+      <!-- Sample Cardboard Parcels Riding the Belt -->
+      <visual name="parcel_1"><pose>-1.8 0 0.96 0 0 0.05</pose><geometry><box><size>0.42 0.34 0.28</size></box></geometry>
+        <material><ambient>0.58 0.42 0.25 1</ambient><diffuse>0.72 0.54 0.34 1</diffuse></material></visual>
+      <visual name="parcel_2"><pose>-0.2 0 0.94 0 0 -0.04</pose><geometry><box><size>0.36 0.32 0.24</size></box></geometry>
+        <material><ambient>0.54 0.40 0.24 1</ambient><diffuse>0.68 0.50 0.30 1</diffuse></material></visual>
+      <visual name="parcel_3"><pose> 1.5 0 0.97 0 0 0.02</pose><geometry><box><size>0.44 0.36 0.30</size></box></geometry>
+        <material><ambient>0.12 0.30 0.58 1</ambient><diffuse>0.16 0.40 0.72 1</diffuse></material></visual>
+    </link>
+  </model>
+</sdf>

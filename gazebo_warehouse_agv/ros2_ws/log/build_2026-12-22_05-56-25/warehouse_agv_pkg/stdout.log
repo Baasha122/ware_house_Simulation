@@ -1,0 +1,24 @@
+running develop
+running egg_info
+creating warehouse_agv_pkg.egg-info
+writing warehouse_agv_pkg.egg-info/PKG-INFO
+writing dependency_links to warehouse_agv_pkg.egg-info/dependency_links.txt
+writing entry points to warehouse_agv_pkg.egg-info/entry_points.txt
+writing requirements to warehouse_agv_pkg.egg-info/requires.txt
+writing top-level names to warehouse_agv_pkg.egg-info/top_level.txt
+writing manifest file 'warehouse_agv_pkg.egg-info/SOURCES.txt'
+reading manifest file 'warehouse_agv_pkg.egg-info/SOURCES.txt'
+writing manifest file 'warehouse_agv_pkg.egg-info/SOURCES.txt'
+running build_ext
+Creating /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/python3.12/site-packages/warehouse-agv-pkg.egg-link (link to .)
+Installing warehouse_mission_node script to /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/warehouse_agv_pkg
+
+Installed /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg
+running symlink_data
+creating /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/ament_index
+creating /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/ament_index/resource_index
+creating /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/ament_index/resource_index/packages
+symbolically linking /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/resource/warehouse_agv_pkg -> /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/ament_index/resource_index/packages
+symbolically linking /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/package.xml -> /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg
+creating /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg/launch
+symbolically linking /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/launch/warehouse_nav_launch.py -> /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg/launch

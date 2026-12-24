@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Warehouse Digital Twin — AGV-EB300 Dashboard</title>
+  <style>
+    :root {
+      --bg: #0c1118;
+      --panel: #141c26;
+      --panel-alt: #1a2432;
+      --border: #263345;
+      --text: #e6edf5;
+      --muted: #8fa1b6;
+      --orange: #f57c00;
+      --blue: #2d7ff9;
+      --cyan: #22d3ee;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { font-size: 19px; letter-spacing: 0.3px; }
+    header .sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #10243a;
+      border: 1px solid #1e4369;
+      color: var(--cyan);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .dot.offline { background: var(--amber); }
+    .dot.estop { background: var(--red); }
+
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    button:hover { opacity: 0.92; }
+    button:active { transform: translateY(1px); }
+    .btn-start { background: #166534; border-color: #22c55e; }
+    .btn-stop { background: #3f3f46; border-color: #71717a; }
+    .btn-estop { background: #991b1b; border-color: #ef4444; letter-spacing: 0.5px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi .label { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; }
+    .kpi .val { font-size: 20px; font-weight: 700; margin-top: 6px; }
+    .kpi .bar {
+      height: 7px; background: #0e141c; border-radius: 99px; overflow: hidden; margin-top: 10px;
+    }
+    .kpi .bar > div { height: 100%; background: linear-gradient(90deg, #22c55e, #22d3ee); width: 96%; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 980px) { .main-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 12px; }
+    svg#map {
+      width: 100%;
+      height: auto;
+      background: #101720;
+      border-radius: 10px;
+      border: 1px solid #223042;
+      display: block;
+    }
+    .legend {
+      display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 11.5px; color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    .steps { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .steps li {
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      background: var(--panel-alt);
+      border: 1px solid transparent;
+      color: var(--muted);
+    }
+    .steps li .num {
+      width: 22px; height: 22px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+      background: #0d141d; color: var(--muted); flex-shrink: 0;
+    }
+    .steps li.done { color: #d1fae5; border-color: #14532d; }
+    .steps li.done .num { background: #166534; color: #fff; }
+    .steps li.active { color: #fff; border-color: var(--orange); background: #2a1d12; }
+    .steps li.active .num { background: var(--orange); color: #fff; }
+    .status-banner {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #0f1926;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--cyan);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Smart Warehouse Digital Twin — AGV-EB300 Management Console</h1>
+      <div class="sub">30 m × 20 m × 8 m Enclosed Warehouse · Gazebo Harmonic + ROS 2 Jazzy + 6-DOF EB300 Arm</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <span class="badge"><span id="connDot" class="dot offline"></span><span id="connLabel">DEMO / STANDBY</span></span>
+      <div class="controls">
+        <button class="btn-start" onclick="sendCmd('start')">▶ Start Mission</button>
+        <button class="btn-stop" onclick="sendCmd('stop')">■ Stop</button>
+        <button class="btn-stop" onclick="sendCmd('reset')">↺ Reset</button>
+        <button class="btn-estop" onclick="sendCmd('estop')">⛔ E-STOP</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi"><div class="label">AGV Position (m)</div><div class="val" id="kpiPos">0.00, -6.80</div></div>
+    <div class="kpi"><div class="label">Box Pickup Status</div><div class="val" id="kpiBox" style="color:var(--amber);font-size:16px;">WAITING AT RACK RNE1</div></div>
+    <div class="kpi"><div class="label">Delivery Status</div><div class="val" id="kpiDeliv" style="color:var(--cyan);font-size:16px;">PENDING</div></div>
+    <div class="kpi"><div class="label">Completed Deliveries</div><div class="val" id="kpiCount" style="color:var(--green);">0</div></div>
+    <div class="kpi">
+      <div class="label">Battery Level</div>
+      <div class="val" id="kpiBatt">96.4%</div>
+      <div class="bar"><div id="battBar"></div></div>
+    </div>
+  </section>
+
+  <section class="main-grid">
+    <div class="card">
+      <h2>Live Warehouse Map (30 m × 20 m — Top-Down Digital Twin)</h2>
+      <!-- World X in [-15,15] -> SVG x in [0,900] (scale 30px/m); World Y in [-10,10] -> SVG y in [600,0] -->
+      <svg id="map" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+        <!-- Floor grid -->
+        <rect x="0" y="0" width="900" height="600" fill="#18202c" />
+        <rect x="6" y="6" width="888" height="588" fill="none" stroke="#64748b" stroke-width="10" />
+
+        <!-- Receiving Inbound Zone (West x=-15..-12) -->
+        <rect x="12" y="132" width="84" height="336" fill="#1e3a5f" opacity="0.55" />
+        <text x="54" y="305" fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(-90 54 305)">RECEIVING (INBOUND)</text>
+        <!-- Inbound Shutter Doors -->
+        <rect x="2" y="138" width="12" height="108" fill="#f59e0b" />
+        <rect x="2" y="354" width="12" height="108" fill="#f59e0b" />
+
+        <!-- Mezzanine / Office Area (North Wall: x=-2.4..+6.6, y=+7.3..+10) -->
+        <rect x="378" y="10" width="270" height="78" fill="#334155" stroke="#94a3b8" stroke-width="2" />
+        <text x="513" y="54" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">OFFICE / MEZZANINE</text>
+
+        <!-- Front Delivery Zone (East behind front shutter door) -->
+        <rect x="756" y="237" width="102" height="102" fill="#14532d" opacity="0.5" stroke="#facc15" stroke-width="3" stroke-dasharray="6,4" />
+        <rect x="786" y="246" width="42" height="27" fill="#1e293b" stroke="#22c55e" stroke-width="2" />
+        <text x="807" y="318" fill="#86efac" font-size="10" font-weight="700" text-anchor="middle">DELIVERY ZONE</text>
+        <!-- Large Front Shutter Door & Personnel Door -->
+        <rect x="886" y="228" width="12" height="144" fill="#f59e0b" />
+        <rect x="886" y="517" width="12" height="33" fill="#22c55e" />
+
+        <!-- Main Aisle Flow Arrows -->
+        <line x1="120" y1="300" x2="730" y2="300" stroke="#22c55e" stroke-width="4" stroke-dasharray="16,12" opacity="0.45" />
+        <line x1="450" y1="490" x2="450" y2="300" stroke="#22c55e" stroke-width="4" stroke-dasharray="14,10" opacity="0.45" />
+
+        <!-- 6 High-Bay Storage Rack Rows (Blue & Orange) -->
+        <!-- RNW2 -->
+        <rect x="114" y="88" width="252" height="33" fill="#1d4ed8" stroke="#f97316" stroke-width="2.5" />
+        <text x="240" y="109" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">RACK RNW2 (3 BAYS)</text>
+        <!-- RNW1 -->
+        <rect x="114" y="211" width="252" height="33" fill="#1d4ed8" stroke="#f97316" stroke-width="2.5" />
+        <text x="240" y="232" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">RACK RNW1 (3 BAYS)</text>
+        <!-- RSW1 -->
+        <rect x="114" y="355" width="252" height="33" fill="#1d4ed8" stroke="#f97316" stroke-width="2.5" />
+        <text x="240" y="376" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">RACK RSW1 (3 BAYS)</text>
+        <!-- RSW2 -->
+        <rect x="114" y="478" width="252" height="33" fill="#1d4ed8" stroke="#f97316" stroke-width="2.5" />
+        <text x="240" y="499" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">RACK RSW2 (3 BAYS)</text>
+        <!-- RNE1 -->
+        <rect x="546" y="211" width="168" height="33" fill="#1d4ed8" stroke="#f97316" stroke-width="2.5" />
+        <text x="630" y="232" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">RACK RNE1 (2 BAYS)</text>
+        <!-- RSE1 -->
+        <rect x="546" y="355" width="168" height="33" fill="#1d4ed8" stroke="#f97316" stroke-width="2.5" />
+        <text x="630" y="376" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">RACK RSE1 (2 BAYS)</text>
+
+        <!-- Conveyor Lines (Packaging & Fulfillment) -->
+        <rect x="564" y="475" width="168" height="22" fill="#475569" stroke="#facc15" stroke-width="1.5" />
+        <rect x="564" y="529" width="168" height="22" fill="#475569" stroke="#facc15" stroke-width="1.5" />
+        <text x="648" y="516" fill="#cbd5e1" font-size="9.5" text-anchor="middle">CONVEYORS / PACKAGING</text>
+
+        <!-- Pickup Station -->
+        <rect x="597" y="245" width="18" height="14" fill="#ea580c" stroke="#fed7aa" stroke-width="1.5" />
+        <text x="606" y="274" fill="#fdba74" font-size="9.5" font-weight="700" text-anchor="middle">PICKUP</text>
+
+        <!-- Home / Charging Bay -->
+        <rect x="420" y="474" width="60" height="60" fill="#14532d" opacity="0.55" stroke="#facc15" stroke-width="2" />
+        <text x="450" y="553" fill="#86efac" font-size="10" font-weight="700" text-anchor="middle">HOME / DOCK</text>
+
+        <!-- Navigation Path Trail -->
+        <polyline id="pathLine" points="450,504" fill="none" stroke="#22d3ee" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+
+        <!-- Live AGV Marker -->
+        <g id="agvMarker" transform="translate(450,504) rotate(-90)">
+          <rect x="-15" y="-10" width="30" height="20" rx="4" fill="#f97316" stroke="#111827" stroke-width="2" />
+          <line x1="15" y1="-6" x2="15" y2="6" stroke="#22d3ee" stroke-width="3.5" />
+          <circle cx="-4" cy="0" r="4.5" fill="#f8fafc" stroke="#111827" stroke-width="1.5" />
+        </g>
+      </svg>
+      <div class="legend">
+        <span><i class="sw" style="background:#1d4ed8;border:1px solid #f97316"></i>Blue/Orange Racks</span>
+        <span><i class="sw" style="background:#f97316"></i>AGV-EB300</span>
+        <span><i class="sw" style="background:#22d3ee"></i>Navigation Path</span>
+        <span><i class="sw" style="background:#ea580c"></i>Pickup Station</span>
+        <span><i class="sw" style="background:#22c55e"></i>Delivery Zone / Home</span>
+        <span><i class="sw" style="background:#f59e0b"></i>Shutter Doors</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>12-Step Autonomous Workflow</h2>
+      <ul class="steps" id="stepsList"></ul>
+      <div class="status-banner" id="statusBanner">Ready — Click Start Mission to run in Gazebo Harmonic (or demo preview).</div>
+    </div>
+  </section>
+
+  <script>
+    const API = 'http://localhost:8770';
+    const STEPS = [
+      'AGV starts at Home bay',
+      'Receive pickup target',
+      'Navigate warehouse aisles',
+      'Arrive at rack pickup zone',
+      'Align with target box',
+      'Pick box with 6-DOF arm',
+      'Confirm box secured on deck',
+      'Navigate to front delivery zone',
+      'Avoid obstacles (LiDAR active)',
+      'Place box on delivery platform',
+      'Confirm successful delivery',
+      'Return to Home bay',
+    ];
+    let connected = false;
+    let demoTimer = null;
+
+    function toSvg(x, y) {
+      return [450 + x * 30, 300 - y * 30];
+    }
+
+    function renderSteps(activeStep) {
+      const ul = document.getElementById('stepsList');
+      ul.innerHTML = STEPS.map((txt, idx) => {
+        const s = idx + 1;
+        const cls = s < activeStep ? 'done' : (s === activeStep ? 'active' : '');
+        return `<li class="${cls}"><span class="num">${s}</span><span>${txt}</span></li>`;
+      }).join('');
+    }
+
+    function applyState(st) {
+      const [sx, sy] = toSvg(st.agv.x, st.agv.y);
+      const deg = -(st.agv.yaw * 180 / Math.PI);
+      document.getElementById('agvMarker').setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)}) rotate(${deg.toFixed(1)})`);
+      const pts = (st.path || [[st.agv.x, st.agv.y]]).map(p => toSvg(p[0], p[1]).map(v => v.toFixed(1)).join(',')).join(' ');
+      document.getElementById('pathLine').setAttribute('points', pts);
+      document.getElementById('kpiPos').textContent = `${st.agv.x.toFixed(2)}, ${st.agv.y.toFixed(2)}`;
+      document.getElementById('kpiBox').textContent = st.box_status;
+      document.getElementById('kpiDeliv').textContent = st.delivery_status;
+      document.getElementById('kpiCount').textContent = st.deliveries_completed;
+      document.getElementById('kpiBatt').textContent = `${st.battery_pct.toFixed(1)}%`;
+      document.getElementById('battBar').style.width = `${Math.max(4, Math.min(100, st.battery_pct))}%`;
+      document.getElementById('statusBanner').textContent = st.status_text;
+      renderSteps(st.step);
+
+      const dot = document.getElementById('connDot');
+      const lbl = document.getElementById('connLabel');
+      dot.className = 'dot' + (st.estop ? ' estop' : (connected ? '' : ' offline'));
+      lbl.textContent = st.estop ? 'E-STOP ACTIVE' : (connected ? 'LIVE GAZEBO BRIDGE' : 'OFFLINE DEMO');
+    }
+
+    async function poll() {
+      try {
+        const res = await fetch(`${API}/api/state`, { cache: 'no-store' });
+        if (!res.ok) throw new Error();
+        const st = await res.json();
+        connected = true;
+        applyState(st);
+      } catch {
+        connected = false;
+      }
+    }
+
+    function runOfflineDemo() {
+      if (demoTimer) return;
+      const waypoints = [
+        [1, 0.0, -6.8, Math.PI/2, 'WAITING AT RACK RNE1', 'PENDING', 'AGV starting from HOME bay'],
+        [3, 0.0, -2.5, Math.PI/2, 'WAITING AT RACK RNE1', 'PENDING', 'Driving North up main cross-aisle'],
+        [3, 0.0, 0.0, 0, 'WAITING AT RACK RNE1', 'PENDING', 'Turning East onto Main Highway'],
+        [4, 5.34, 0.0, 0, 'WAITING AT RACK RNE1', 'PENDING', 'Approaching Rack RNE1'],
+        [5, 5.34, 1.02, 0, 'ALIGNED', 'PENDING', 'Aligned with target_box_1'],
+        [6, 5.34, 1.02, 0, 'GRASPING (6-DOF ARM)', 'PENDING', 'Picking target_box_1 with EBG-20'],
+        [7, 5.34, 1.02, 0, 'SECURED ON DECK', 'IN TRANSIT', 'Box physically locked on AGV deck'],
+        [8, 5.34, 0.0, 0, 'SECURED ON DECK', 'IN TRANSIT', 'Returning to Main Highway'],
+        [9, 9.5, 0.0, 0, 'SECURED ON DECK', 'IN TRANSIT', 'LiDAR obstacle avoidance active'],
+        [10, 12.04, 0.56, 0, 'PLACING', 'UNLOADING', 'Placing box on Front Delivery Platform'],
+        [11, 12.04, 0.56, 0, 'DELIVERED', 'CONFIRMED', 'Delivery confirmed!'],
+        [12, 0.0, 0.0, -Math.PI/2, 'DELIVERED', 'CONFIRMED', 'Returning West toward HOME'],
+        [12, 0.0, -6.8, Math.PI/2, 'DELIVERED', 'CONFIRMED', 'Cycle complete — docked at HOME bay'],
+      ];
+      let i = 0; const path = [[0.0, -6.8]];
+      demoTimer = setInterval(() => {
+        if (i >= waypoints.length) { clearInterval(demoTimer); demoTimer = null; return; }
+        const [step, x, y, yaw, box, deliv, txt] = waypoints[i++];
+        path.push([x, y]);
+        applyState({ agv: { x, y, yaw }, path, step, box_status: box, delivery_status: deliv, status_text: txt, deliveries_completed: step >= 11 ? 1 : 0, battery_pct: 96.4 - i * 0.4, estop: false });
+      }, 950);
+    }
+
+    async function sendCmd(cmd) {
+      if (connected) {
+        const res = await fetch(`${API}/api/${cmd}`, { method: 'POST' });
+        if (res.ok) { const j = await res.json(); applyState(j.state); }
+        return;
+      }
+      if (cmd === 'start') {
+        document.getElementById('statusBanner').textContent =
+          'Bridge offline (:8770) — start Gazebo with ./launch_warehouse.sh or warehouse_nav_launch.py so the REAL rover moves!';
+        return;
+      }
+      if (cmd === 'reset' || cmd === 'stop') {
+        if (demoTimer) { clearInterval(demoTimer); demoTimer = null; }
+        applyState({ agv: { x: 0, y: -6.8, yaw: Math.PI/2 }, path: [[0, -6.8]], step: 1, box_status: 'WAITING AT RACK RNE1', delivery_status: 'PENDING', status_text: 'Waiting for LIVE Gazebo bridge on http://localhost:8770 ...', deliveries_completed: 0, battery_pct: 96.4, estop: false });
+      } else if (cmd === 'estop') {
+        if (demoTimer) { clearInterval(demoTimer); demoTimer = null; }
+        applyState({ agv: { x: 0, y: -6.8, yaw: Math.PI/2 }, path: [[0, -6.8]], step: 1, box_status: 'STOPPED', delivery_status: 'HALTED', status_text: 'EMERGENCY STOP ENGAGED', deliveries_completed: 0, battery_pct: 96.4, estop: true });
+      }
+    }
+
+    renderSteps(1);
+    poll();
+    setInterval(poll, 700);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+[console_scripts]
+warehouse_mission_node = warehouse_agv_pkg.warehouse_mission_node:main

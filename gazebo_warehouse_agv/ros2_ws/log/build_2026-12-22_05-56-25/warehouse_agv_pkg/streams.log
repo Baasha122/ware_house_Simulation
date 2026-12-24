@@ -1,0 +1,26 @@
+[2.880s] Invoking command in '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg': PYTHONPATH=/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/build --no-deps symlink_data
+[3.770s] running develop
+[4.186s] running egg_info
+[4.188s] creating warehouse_agv_pkg.egg-info
+[4.210s] writing warehouse_agv_pkg.egg-info/PKG-INFO
+[4.217s] writing dependency_links to warehouse_agv_pkg.egg-info/dependency_links.txt
+[4.221s] writing entry points to warehouse_agv_pkg.egg-info/entry_points.txt
+[4.224s] writing requirements to warehouse_agv_pkg.egg-info/requires.txt
+[4.227s] writing top-level names to warehouse_agv_pkg.egg-info/top_level.txt
+[4.232s] writing manifest file 'warehouse_agv_pkg.egg-info/SOURCES.txt'
+[4.317s] reading manifest file 'warehouse_agv_pkg.egg-info/SOURCES.txt'
+[4.360s] writing manifest file 'warehouse_agv_pkg.egg-info/SOURCES.txt'
+[4.394s] running build_ext
+[4.396s] Creating /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/python3.12/site-packages/warehouse-agv-pkg.egg-link (link to .)
+[4.417s] Installing warehouse_mission_node script to /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/warehouse_agv_pkg
+[4.434s] 
+[4.437s] Installed /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg
+[4.439s] running symlink_data
+[4.444s] creating /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/ament_index
+[4.448s] creating /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/ament_index/resource_index
+[4.451s] creating /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/ament_index/resource_index/packages
+[4.467s] symbolically linking /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/resource/warehouse_agv_pkg -> /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/ament_index/resource_index/packages
+[4.481s] symbolically linking /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/package.xml -> /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg
+[4.488s] creating /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg/launch
+[4.500s] symbolically linking /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/launch/warehouse_nav_launch.py -> /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/share/warehouse_agv_pkg/launch
+[4.546s] Invoked command in '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg' returned '0': PYTHONPATH=/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/build --no-deps symlink_data

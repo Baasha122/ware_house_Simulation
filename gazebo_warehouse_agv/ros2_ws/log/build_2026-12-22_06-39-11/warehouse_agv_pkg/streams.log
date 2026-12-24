@@ -1,0 +1,17 @@
+[4.146s] Invoking command in '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg': PYTHONPATH=/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/build --no-deps symlink_data
+[5.772s] running develop
+[6.491s] running egg_info
+[6.542s] writing warehouse_agv_pkg.egg-info/PKG-INFO
+[6.546s] writing dependency_links to warehouse_agv_pkg.egg-info/dependency_links.txt
+[6.552s] writing entry points to warehouse_agv_pkg.egg-info/entry_points.txt
+[6.558s] writing requirements to warehouse_agv_pkg.egg-info/requires.txt
+[6.561s] writing top-level names to warehouse_agv_pkg.egg-info/top_level.txt
+[6.733s] reading manifest file 'warehouse_agv_pkg.egg-info/SOURCES.txt'
+[6.851s] writing manifest file 'warehouse_agv_pkg.egg-info/SOURCES.txt'
+[7.029s] running build_ext
+[7.031s] Creating /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/python3.12/site-packages/warehouse-agv-pkg.egg-link (link to .)
+[7.107s] Installing warehouse_mission_node script to /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/warehouse_agv_pkg
+[7.135s] 
+[7.137s] Installed /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg
+[7.139s] running symlink_data
+[7.413s] Invoked command in '/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg' returned '0': PYTHONPATH=/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/install/warehouse_agv_pkg/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /mnt/c/Users/dhanu/Desktop/porfolio/gazebo_warehouse_agv/ros2_ws/build/warehouse_agv_pkg/build --no-deps symlink_data
